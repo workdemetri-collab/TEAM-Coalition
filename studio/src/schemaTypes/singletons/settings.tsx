@@ -64,7 +64,7 @@ export const settings = defineType({
                     type: 'url',
                     hidden: ({parent}) => parent?.linkType !== 'href' && parent?.linkType != null,
                     validation: (Rule) =>
-                      Rule.custom((value, context) => {
+                      Rule.uri({allowRelative: true, scheme: ['http', 'https', 'mailto', 'tel']}).custom((value, context) => {
                         const parent = context.parent as Link
                         if (parent?.linkType === 'href' && !value) {
                           return 'URL is required when Link Type is URL'
