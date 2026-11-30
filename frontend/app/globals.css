@@ -63,7 +63,7 @@ header.site { position: sticky; top: 0; z-index: 40; background: var(--bg); bord
 .logo { margin-right: auto; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 1.25rem; }
 .logo img { display: block; height: 60px; width: auto; max-height: none; border-radius: 8px; background: #fff; }
 .logo .tag { font-size: 0.78rem; font-weight: 600; line-height: 1.3; color: var(--muted); max-width: 175px; border-left: 2px solid var(--accent); padding-left: 12px; }
-nav.main ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+nav.main > ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
 li.top { position: static; }
 .tl { display: inline-block; padding: 24px 11px; color: var(--ink); text-decoration: none; font-family: var(--font-body); font-weight: 700; font-size: 0.92rem; white-space: nowrap; }
 .tl:hover { color: var(--brand2); }
@@ -75,7 +75,8 @@ li.top { position: static; }
 .col ul { display: block; list-style: none; padding: 0; margin: 0; }
 .col a { display: block; padding: 6px 0; color: var(--ink); text-decoration: none; font-family: var(--font-body); font-weight: 700; }
 .col a:hover { color: var(--brand2); text-decoration: underline; }
-.all { align-self: flex-end; font-weight: 700; margin-left: auto; font-family: var(--font-body); }
+.all { align-self: flex-end; font-weight: 700; margin-left: auto; font-family: var(--font-body); text-decoration: none; }
+.all:hover { text-decoration: underline; }
 @media (hover: hover) and (min-width: 921px) { li.top:hover > .panel { display: block; } }
 li.top:focus-within > .panel, li.top.open > .panel { display: block; }
 .btn { display: inline-block; border-radius: 999px; padding: 0.75em 1.5em; font-family: var(--font-body); font-weight: 700; text-decoration: none; border: 2px solid var(--brand); background: var(--brand); color: #fff; font-size: 0.98rem; cursor: pointer; white-space: nowrap; }
@@ -220,7 +221,7 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
   .logo img { height: 48px; }
   nav.main { display: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-bottom: 1px solid var(--line); max-height: calc(100vh - 90px); overflow: auto; }
   nav.main.open { display: block; }
-  nav.main ul { display: block; }
+  nav.main > ul { display: block; }
   li.top { border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; }
   .tl { flex: 1; padding: 16px 20px; font-size: 1rem; }
   .chev { display: block; width: 52px; height: 52px; border: 0; background: none; color: var(--ink); font-size: 1.2rem; cursor: pointer; }
