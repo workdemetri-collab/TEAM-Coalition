@@ -21,8 +21,8 @@
   --accent: #e8a33d;
   --accent-ink: #2a1a00;
   --line: #d8e0ec;
-  --font-head: 'Futura', 'Futura PT', 'Futura Std', var(--font-jost), 'Trebuchet MS', sans-serif;
-  --font-body: 'Century Gothic', 'CenturyGothic', 'Apple Gothic', var(--font-montserrat), 'Segoe UI', sans-serif;
+  --font-head: 'Futura', 'Futura PT', 'Futura Std', 'Jost', 'Trebuchet MS', sans-serif;
+  --font-body: 'Century Gothic', 'CenturyGothic', 'Apple Gothic', 'Montserrat', 'Segoe UI', sans-serif;
   box-sizing: border-box;
 }
 @media (prefers-color-scheme: dark) {

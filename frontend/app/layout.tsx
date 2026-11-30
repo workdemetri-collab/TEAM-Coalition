@@ -2,7 +2,6 @@ import './globals.css'
 
 import {SpeedInsights} from '@vercel/speed-insights/next'
 import type {Metadata} from 'next'
-import {Jost, Montserrat} from 'next/font/google'
 import {draftMode} from 'next/headers'
 import {VisualEditing} from 'next-sanity/visual-editing'
 import {Toaster} from 'sonner'
@@ -51,26 +50,22 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-// Free look-alikes for Futura (headings) and Century Gothic (text), used only on devices that do not have the real fonts.
-const jost = Jost({
-  variable: '--font-jost',
-  weight: ['500', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-})
-
-const montserrat = Montserrat({
-  variable: '--font-montserrat',
-  weight: ['400', '700'],
-  subsets: ['latin'],
-  display: 'swap',
-})
+// Free look-alikes for Futura (Jost) and Century Gothic (Montserrat), used only on devices that do not have the real fonts.
+// Loaded with a normal stylesheet link (not next/font) so the build does not depend on the font loader.
+const FONT_CSS =
+  'https://fonts.googleapis.com/css2?family=Jost:wght@500;700&family=Montserrat:wght@400;700&display=swap'
 
 export default async function RootLayout({children}: LayoutProps<'/'>) {
   const {isEnabled: isDraftMode} = await draftMode()
 
   return (
-    <html lang="en" className={`${jost.variable} ${montserrat.variable}`}>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link rel="stylesheet" href={FONT_CSS} />
+      </head>
       <body>
         <a className="skip" href="#main">Skip to content</a>
         <div className="min-h-screen">
