@@ -62,8 +62,9 @@ header.site { position: sticky; top: 0; z-index: 40; background: var(--bg); bord
 .util { background: var(--brand); color: #fff; font-size: 0.82rem; }
 .util .wrap { display: flex; justify-content: flex-end; gap: 22px; padding-top: 6px; padding-bottom: 6px; }
 .util a { color: #fff; text-decoration: none; font-family: var(--font-body); font-weight: 700; }
+.bar.wrap { max-width: 1360px; }
 .bar { display: flex; align-items: center; gap: 14px; min-height: 84px; }
-.logo { margin-right: auto; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--head); font-weight: 800; font-size: 1.25rem; }
+.logo { flex-shrink: 0; margin-right: auto; display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--head); font-weight: 800; font-size: 1.25rem; }
 .logo img { display: block; height: 60px; width: auto; max-height: none; border-radius: 8px; background: #fff; }
 .logo .tag { font-size: 0.78rem; font-weight: 600; line-height: 1.3; color: var(--muted); max-width: 175px; border-left: 2px solid var(--accent); padding-left: 12px; }
 nav.main { align-self: stretch; }
@@ -72,7 +73,7 @@ li.top { position: static; display: flex; align-items: stretch; }
 .tl { display: flex; align-items: center; height: 100%; padding: 0 11px; color: var(--head); text-decoration: none; font-family: var(--font-body); font-weight: 700; font-size: 0.92rem; white-space: nowrap; }
 .tl:hover { color: var(--brand2); }
 .chev { display: none; }
-.panel { display: block; visibility: hidden; opacity: 0; transform: translateY(-10px); pointer-events: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-top: 3px solid var(--accent); border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px rgba(0, 38, 124, 0.12); transition: opacity 0.22s ease 0.12s, transform 0.22s ease 0.12s, visibility 0s linear 0.34s; }
+.panel { display: block; visibility: hidden; opacity: 0; transform: translateY(-6px); pointer-events: none; position: absolute; left: 0; right: 0; top: 100%; background: var(--bg); border-top: 3px solid var(--accent); border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px rgba(0, 38, 124, 0.12); transition: opacity 0.18s ease 0.1s, transform 0.18s ease 0.1s, visibility 0s linear 0.28s; }
 /* invisible bridge so the pointer can cross the gap between the nav label and the panel */
 .panel::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
 .panel .inner { max-width: 1200px; margin: auto; padding: 28px 20px; display: flex; flex-wrap: wrap; gap: 40px; position: relative; }
@@ -95,7 +96,7 @@ li.top:hover > .tl, li.top.open > .tl { color: var(--brand2); }
 .btn.gold:hover { background: #f0b556; border-color: #f0b556; color: var(--accent-ink); }
 .hide-s.btn { padding: 0.65em 1.2em; font-size: 0.92rem; }
 .burger { display: none; border: 2px solid var(--line); background: none; color: var(--ink); border-radius: 999px; padding: 0.45em 1em; font: inherit; font-weight: 700; cursor: pointer; }
-.mobonly { display: none; }
+li.top.mobonly, .mobonly { display: none; }
 
 /* ---------- home ---------- */
 .ph { background-color: #1c76ab; background-image: var(--img, none), linear-gradient(135deg, #00267c, #1c76ab); background-size: cover; background-position: center; }
@@ -222,7 +223,7 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
 .sw b, .sw span { display: block; padding: 8px 14px 0; }
 .sw span { padding-bottom: 12px; font-size: 0.85rem; color: var(--muted); }
 
-@media (max-width: 1340px) { .logo .tag { display: none; } }
+@media (max-width: 1440px) { .logo .tag { display: none; } }
 @media (max-width: 1100px) { .tl { padding: 24px 8px; font-size: 0.88rem; } }
 @media (max-width: 920px) {
   .util { display: none; }
@@ -243,7 +244,7 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
   li.top.open > .panel { display: block; }
   .panel .inner { padding: 8px 20px 16px; gap: 8px; flex-direction: column; }
   .all { margin-left: 0; }
-  .mobonly { display: flex; }
+  li.top.mobonly { display: flex; }
   .btn { white-space: normal; }
   .split { grid-template-columns: 1fr; min-height: 0; }
   .split > .ph { min-height: 240px; }
