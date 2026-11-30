@@ -47,7 +47,7 @@ function resolveHref(documentType?: string, slug?: string): string | undefined {
 // Main Sanity configuration
 export default defineConfig({
   name: 'default',
-  title: 'Sanity + Next.js Starter Template',
+  title: 'TEAM Coalition',
 
   projectId,
   dataset,
@@ -68,13 +68,27 @@ export default defineConfig({
             route: '/',
             filter: `_type == "settings" && _id == "siteSettings"`,
           },
-          {
-            route: '/:slug',
-            filter: `_type == "page" && slug.current == $slug || _id == $slug`,
-          },
+          // Posts first, so "/posts/x" is not mistaken for a two-level page
           {
             route: '/posts/:slug',
             filter: `_type == "post" && slug.current == $slug || _id == $slug`,
+          },
+          // Pages can be nested (for example "training/state-laws"), so match up to four levels
+          {
+            route: '/:a',
+            filter: `_type == "page" && slug.current == $a || _id == $a`,
+          },
+          {
+            route: '/:a/:b',
+            filter: `_type == "page" && slug.current == $a + "/" + $b`,
+          },
+          {
+            route: '/:a/:b/:c',
+            filter: `_type == "page" && slug.current == $a + "/" + $b + "/" + $c`,
+          },
+          {
+            route: '/:a/:b/:c/:d',
+            filter: `_type == "page" && slug.current == $a + "/" + $b + "/" + $c + "/" + $d`,
           },
         ]),
         // Locations Resolver API allows you to define where data is being used in your application. https://www.sanity.io/docs/visual-editing/presentation-resolver-api#8d8bca7bfcd7

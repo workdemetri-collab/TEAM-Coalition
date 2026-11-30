@@ -6,15 +6,16 @@ This package has three parts:
 - `sanity-import/content.ndjson`: all content from the old site as Sanity documents (334 pages + 980 news posts)
 - `studio-additions/`: one small schema addition for your Studio
 
-## Step 1: Studio (5 minutes)
-1. Copy `studio-additions/htmlEmbed.ts` to `studio/src/schemaTypes/objects/htmlEmbed.ts`.
-2. In `studio/src/schemaTypes/index.ts`: `import {htmlEmbed} from './objects/htmlEmbed'` and add `htmlEmbed` to the exported array.
-3. In `studio/src/schemaTypes/objects/blockContent.tsx`, add `defineArrayMember({type: 'htmlEmbed'})` next to the existing `image` member in the `of: [...]` list.
-4. In `studio/src/schemaTypes/documents/post.ts`, add this field (it powers the news category filter):
+## Step 1: Studio (2 minutes)
+`studio-updates/studio/` holds ready-made versions of the five Studio files that changed. Copy them over the matching files in your repo's `studio/` folder (same paths):
 
-       defineField({name: 'categories', title: 'Categories', type: 'array', of: [{type: 'string'}], options: {layout: 'tags'}}),
+- `src/schemaTypes/objects/htmlEmbed.ts` (new): the "HTML block" type
+- `src/schemaTypes/index.ts`: registers it
+- `src/schemaTypes/objects/blockContent.tsx`: allows HTML blocks in rich text
+- `src/schemaTypes/documents/post.ts`: adds the Categories field
+- `sanity.config.ts`: fixes the preview mapping for nested pages like `training/state-laws` and renames the Studio
 
-5. Redeploy the Studio (`npm run dev` locally, or `npx sanity deploy`).
+Then redeploy the Studio (`npm run dev` locally, or `npx sanity deploy`). In the studio folder, run `npx sanity schema extract --path ../sanity.schema.json` and `npx sanity typegen generate`, then commit the updated `sanity.schema.json` and `sanity.types.ts` files so the frontend build knows the new fields.
 
 ## Step 2: Clear the starter sample content
 If you imported the template's sample data, delete its demo pages and posts in the Studio first (especially any page with slug `about`), so slugs don't collide.
@@ -41,7 +42,7 @@ From the repo root:
 - Photos and PDFs from the old site load from teamcoalition.org. Before moving the domain, keep the old site reachable (for example old.teamcoalition.org) and set `NEXT_PUBLIC_MEDIA_BASE=https://old.teamcoalition.org` in Vercel. No re-import is needed.
 
 ## About "Missing a main document for /"
-That message comes from the Studio's Presentation tool, not the website. It means no document is mapped to the `/` route. The homepage is now code, so it's harmless. To remove it, map `/` to the `settings` document in your Presentation config (send me `studio/sanity.config.ts` and I'll write it).
+That message comes from the Studio's Presentation tool, not the website. Your Studio maps `/` to the Settings document with the ID `siteSettings`, which had never been created. The import file now creates it, so the message goes away after Step 3.
 
 ## Known limits
 - I couldn't run `npm install` or `next build` here (no internet), so the code is untested. `next.config.ts` has `typescript.ignoreBuildErrors: true` so a stray type error won't block the first deploy. If the build fails, send me the Vercel log.

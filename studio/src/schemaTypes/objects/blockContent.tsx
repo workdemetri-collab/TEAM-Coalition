@@ -102,5 +102,7 @@ export const blockContent = defineType({
         hotspot: true,
       },
     }),
+    // Tables, buttons, FAQs, staff cards and videos imported from the old WordPress site
+    defineArrayMember({type: 'htmlEmbed'}),
   ],
 })
