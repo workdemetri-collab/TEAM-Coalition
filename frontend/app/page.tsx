@@ -93,12 +93,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="band">
+      <section className="pad-lg">
         <div className="wrap vgrid">
           <div>
-            <div className="eyebrow" style={{color: 'var(--muted)'}}>
-              TEAM Training Introduction Video 2026
-            </div>
+            <div className="eyebrow">TEAM Training Introduction Video 2026</div>
             <h2>See how TEAM Training works.</h2>
             <p>A short introduction to certifying your trainers and your event-day staff.</p>
             <Link className="btn" href="/training">
@@ -107,7 +105,7 @@ export default async function HomePage() {
           </div>
           <div className="video">
             <iframe
-              src="https://www.youtube.com/embed/pZjrvk8PL60?si=IM4j9_MPVC9DJ8_d"
+              src="https://www.youtube.com/embed/9ZmWGIvQUi0?si=20uj4rqIpzGnVzrI"
               title="TEAM Training Introduction Video 2026"
               loading="lazy"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
