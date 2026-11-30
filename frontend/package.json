@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "prebuild": "sanity typegen generate",
-    "build": "next build",
+    "build": "next build --no-turbopack",
     "predev": "npm run sanity:typegen",
     "dev": "next dev",
     "lint": "eslint .",
