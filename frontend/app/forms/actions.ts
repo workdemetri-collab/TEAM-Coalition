@@ -1,0 +1,117 @@
+'use server'
+
+import {redirect} from 'next/navigation'
+
+import {DISPLAY_ONLY, type FormField} from '@/lib/forms'
+import {getWriteClient} from '@/sanity/lib/write'
+
+export type FormState = {status: 'idle' | 'error' | 'success'; message?: string; errors?: Record<string, string>}
+
+type FullForm = {
+  _id: string
+  title: string
+  fields: FormField[]
+  notifyTo?: string[]
+  notifySubject?: string
+  confirmationBody?: string
+  confirmationSubject?: string
+  successMessage?: string
+  redirectUrl?: string
+  store?: boolean
+}
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+async function sendEmail(opts: {to: string[]; subject: string; html: string; replyTo?: string}) {
+  const key = process.env.RESEND_API_KEY
+  if (!key) {
+    console.warn('RESEND_API_KEY is not set; email not sent:', opts.subject)
+    return
+  }
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {Authorization: `Bearer ${key}`, 'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      from: process.env.FORMS_FROM_EMAIL || 'TEAM Coalition <info@teamcoalition.org>',
+      to: opts.to,
+      subject: opts.subject,
+      html: opts.html,
+      ...(opts.replyTo ? {reply_to: opts.replyTo} : {}),
+    }),
+  })
+  if (!res.ok) console.error('Resend error', res.status, await res.text())
+}
+
+export async function submitForm(_prev: FormState, formData: FormData): Promise<FormState> {
+  // Spam traps: hidden field must be empty, and bots tend to submit instantly.
+  if (String(formData.get('website') || '') !== '') return {status: 'success', message: 'Thank you!'}
+  const started = Number(formData.get('_t') || 0)
+  if (started && Date.now() - started < 2000) return {status: 'error', message: 'Please try again.'}
+
+  const formId = String(formData.get('_form') || '')
+  const client = getWriteClient()
+  const form = await client.fetch<FullForm | null>(
+    `*[_type == "form" && _id == $id][0]{_id, title, fields, notifyTo, notifySubject, confirmationBody, confirmationSubject, successMessage, redirectUrl, store}`,
+    {id: formId},
+  )
+  if (!form) return {status: 'error', message: 'This form is not available right now.'}
+
+  const errors: Record<string, string> = {}
+  const answers: {label: string; value: string}[] = []
+  let personEmail = ''
+
+  for (const f of form.fields || []) {
+    if (DISPLAY_ONLY.includes(f.type)) continue
+    const name = `f_${f._key}`
+    let value = ''
+    if (f.type === 'checkboxes') value = formData.getAll(name).map(String).filter((v) => f.options?.includes(v)).join(', ')
+    else if (f.type === 'checkbox') value = formData.get(name) ? 'Yes' : 'No'
+    else value = String(formData.get(name) || '').trim().slice(0, 5000)
+
+    if (f.required && (value === '' || (f.type === 'checkbox' && value === 'No'))) {
+      errors[f._key] = 'This is required.'
+      continue
+    }
+    if (value && f.type === 'email' && !EMAIL.test(value)) errors[f._key] = 'Enter a valid email address.'
+    if (value && (f.type === 'select' || f.type === 'radio') && !f.options?.includes(value)) errors[f._key] = 'Choose one of the listed options.'
+    if (f.type === 'email' && !personEmail && EMAIL.test(value)) personEmail = value
+    answers.push({label: f.label, value})
+  }
+  if (Object.keys(errors).length) return {status: 'error', message: 'Please fix the highlighted questions.', errors}
+
+  const when = new Date().toISOString()
+  if (form.store !== false) {
+    await client.create({
+      _type: 'formSubmission',
+      form: {_type: 'reference', _ref: form._id},
+      formTitle: form.title,
+      submittedAt: when,
+      answers: answers.map((a, i) => ({_key: `a${i}`, ...a})),
+    })
+  }
+
+  const table = answers
+    .map((a) => `<tr><td style="padding:4px 12px 4px 0;vertical-align:top"><b>${esc(a.label)}</b></td><td>${esc(a.value) || '&nbsp;'}</td></tr>`)
+    .join('')
+  if (form.notifyTo?.length) {
+    await sendEmail({
+      to: form.notifyTo,
+      subject: form.notifySubject || `New submission: ${form.title}`,
+      html: `<p>${esc(form.title)}, ${esc(when)}</p><table>${table}</table>`,
+      replyTo: personEmail || undefined,
+    })
+  }
+  if (form.confirmationBody && personEmail) {
+    let body = esc(form.confirmationBody)
+    for (const a of answers) body = body.split(`{${esc(a.label)}}`).join(esc(a.value))
+    await sendEmail({
+      to: [personEmail],
+      subject: form.confirmationSubject || `Thank you, ${form.title}`,
+      html: `<div style="white-space:pre-wrap">${body}</div>`,
+    })
+  }
+
+  if (form.redirectUrl && form.redirectUrl.startsWith('/') && !form.redirectUrl.startsWith('//')) redirect(form.redirectUrl)
+  return {status: 'success', message: form.successMessage || 'Thank you! Your form has been submitted.'}
+}

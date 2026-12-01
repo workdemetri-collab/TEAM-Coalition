@@ -51,6 +51,9 @@ export const getPageQuery = defineQuery(`
           markDefs[]{
             ...,
             ${linkReference}
+          },
+          _type == "formEmbed" => {
+            "form": form->{_id, title, intro, submitLabel, fields}
           }
         }
       },

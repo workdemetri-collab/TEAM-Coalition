@@ -9,6 +9,9 @@ import {blockContent} from './objects/blockContent'
 import button from './objects/button'
 import {blockContentTextOnly} from './objects/blockContentTextOnly'
 import {htmlEmbed} from './objects/htmlEmbed'
+import {form} from './documents/form'
+import {formSubmission} from './documents/formSubmission'
+import {formEmbed} from './objects/formEmbed'
 
 // Export an array of all the schema types.  This is used in the Sanity Studio configuration. https://www.sanity.io/docs/studio/schema-types
 
@@ -19,6 +22,8 @@ export const schemaTypes = [
   page,
   post,
   person,
+  form,
+  formSubmission,
   // Objects
   button,
   blockContent,
@@ -27,4 +32,5 @@ export const schemaTypes = [
   callToAction,
   link,
   htmlEmbed,
+  formEmbed,
 ]
