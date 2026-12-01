@@ -4,7 +4,7 @@ import Link from 'next/link'
 import {sanityFetch} from '@/sanity/lib/live'
 import {searchQuery} from '@/sanity/lib/queries'
 
-export const metadata: Metadata = {title: 'Search'}
+export const metadata: Metadata = {title: 'Search', robots: {index: false, follow: true}}
 
 type Hit = {_id: string; _type: 'page' | 'post'; title: string; slug: string; snippet?: string | null}
 
@@ -21,7 +21,7 @@ export default async function SearchPage(props: PageProps<'/search'>) {
     <>
       <div className="pagehead">
         <div className="wrap">
-          <nav className="crumbs">
+          <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
           </nav>
           <h1>Search</h1>

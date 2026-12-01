@@ -12,6 +12,7 @@ import Image from '@/app/components/SanityImage'
 import {sanityFetch} from '@/sanity/lib/live'
 import {postPagesSlugs, postQuery} from '@/sanity/lib/queries'
 import {resolveOpenGraphImage} from '@/sanity/lib/utils'
+import {SITE_NAME, SITE_URL} from '@/lib/site'
 
 /**
  * Generate the static params for the page.
@@ -52,9 +53,16 @@ export async function generateMetadata(
         : [],
     title: post?.title,
     description: post?.excerpt,
+    alternates: {canonical: `/posts/${params.slug}`},
     openGraph: {
+      type: 'article',
+      url: `/posts/${params.slug}`,
+      title: post?.title || undefined,
+      description: post?.excerpt || undefined,
+      publishedTime: post?.date || undefined,
       images: ogImage ? [ogImage, ...previousImages] : previousImages,
     },
+    twitter: {card: 'summary_large_image'},
   } satisfies Metadata
 }
 
@@ -67,8 +75,22 @@ export default async function PostPage(props: PageProps<'/posts/[slug]'>) {
   }
   const categories = ((post as unknown as {categories?: string[] | null}).categories || []).slice(0, 3)
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'NewsArticle',
+    headline: post.title,
+    description: post.excerpt || undefined,
+    datePublished: post.date || undefined,
+    mainEntityOfPage: `${SITE_URL}/posts/${params.slug}`,
+    publisher: {'@type': 'Organization', name: SITE_NAME, url: SITE_URL},
+  }
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{__html: JSON.stringify(jsonLd).replace(/</g, '\\u003c')}}
+      />
       <div className="pagehead">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">

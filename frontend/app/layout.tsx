@@ -13,6 +13,7 @@ import {sanityFetch, SanityLive} from '@/sanity/lib/live'
 import {settingsQuery} from '@/sanity/lib/queries'
 import {resolveOpenGraphImage} from '@/sanity/lib/utils'
 import {handleError} from '@/app/client-utils'
+import {SITE_DESCRIPTION, SITE_NAME, SITE_URL} from '@/lib/site'
 
 /**
  * Generate metadata for the page.
@@ -24,18 +25,15 @@ export async function generateMetadata(): Promise<Metadata> {
     // Metadata should never contain stega
     stega: false,
   })
-  const title = 'TEAM Coalition'
-  const description =
-    'Training and fan programs that make responsible alcohol service part of great hospitality at sports and entertainment venues.'
+  const title = SITE_NAME
+  const description = SITE_DESCRIPTION
 
   const ogImage = resolveOpenGraphImage(settings?.ogImage)
-  let metadataBase: URL | undefined = undefined
+  let metadataBase: URL = new URL(SITE_URL)
   try {
-    metadataBase = settings?.ogImage?.metadataBase
-      ? new URL(settings.ogImage.metadataBase)
-      : undefined
+    if (settings?.ogImage?.metadataBase) metadataBase = new URL(settings.ogImage.metadataBase)
   } catch {
-    // ignore
+    // keep the default
   }
   return {
     metadataBase,
@@ -44,9 +42,15 @@ export async function generateMetadata(): Promise<Metadata> {
       default: title,
     },
     description,
+    alternates: {canonical: '/'},
     openGraph: {
+      type: 'website',
+      siteName: title,
+      title,
+      description,
       images: ogImage ? [ogImage] : [],
     },
+    twitter: {card: 'summary_large_image', title, description},
   }
 }
 
@@ -67,6 +71,19 @@ export default async function RootLayout({children}: LayoutProps<'/'>) {
         <link rel="stylesheet" href={FONT_CSS} />
       </head>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'Organization',
+              name: SITE_NAME,
+              alternateName: 'Techniques for Effective Alcohol Management',
+              url: SITE_URL,
+              description: SITE_DESCRIPTION,
+            }).replace(/</g, '\\u003c'),
+          }}
+        />
         <a className="skip" href="#main">Skip to content</a>
         <div className="min-h-screen">
           {/* The <Toaster> component is responsible for rendering toast notifications used in /app/client-utils.ts and /app/components/DraftModeToast.tsx */}
