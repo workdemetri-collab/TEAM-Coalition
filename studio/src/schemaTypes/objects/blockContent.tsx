@@ -104,5 +104,7 @@ export const blockContent = defineType({
     }),
     // Tables, buttons, FAQs, staff cards and videos imported from the old WordPress site
     defineArrayMember({type: 'htmlEmbed'}),
+    // A form built in the Forms section
+    defineArrayMember({type: 'formEmbed'}),
   ],
 })

@@ -1,0 +1,81 @@
+'use client'
+
+import {useActionState, useState} from 'react'
+
+import {DISPLAY_ONLY, type PublicForm} from '@/lib/forms'
+import {submitForm, type FormState} from '@/app/forms/actions'
+
+const initial: FormState = {status: 'idle'}
+
+export default function FormClient({form}: {form: PublicForm}) {
+  const [state, action, pending] = useActionState(submitForm, initial)
+  const [started] = useState(() => Date.now())
+
+  if (state.status === 'success') {
+    return (
+      <div className="form-success" role="status">
+        {state.message}
+      </div>
+    )
+  }
+
+  return (
+    <form action={action} className="tc-form" noValidate>
+      <input type="hidden" name="_form" value={form._id} />
+      <input type="hidden" name="_t" value={started} />
+      <div className="hp" aria-hidden="true">
+        <label>
+          Leave this empty <input type="text" name="website" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+      {form.intro && <p>{form.intro}</p>}
+      <div className="form-grid">
+        {form.fields.map((f) => {
+          const name = `f_${f._key}`
+          const err = state.errors?.[f._key]
+          const cls = `form-field${f.half ? ' half' : ''}`
+          if (f.type === 'heading') return <h3 key={f._key} className="form-heading">{f.label}</h3>
+          if (f.type === 'note') return <p key={f._key} className="form-note">{f.label}</p>
+          const id = `${form._id}-${f._key}`
+          const common = {id, name, required: f.required, 'aria-invalid': !!err, 'aria-describedby': err ? `${id}-err` : undefined}
+          return (
+            <div key={f._key} className={cls}>
+              {f.type === 'checkbox' ? (
+                <label className="check">
+                  <input type="checkbox" {...common} /> <span>{f.label}</span>
+                </label>
+              ) : f.type === 'radio' || f.type === 'checkboxes' ? (
+                <fieldset>
+                  <legend>{f.label}{f.required ? ' *' : ''}</legend>
+                  {f.options?.map((o) => (
+                    <label key={o} className="check">
+                      <input type={f.type === 'radio' ? 'radio' : 'checkbox'} name={name} value={o} required={f.type === 'radio' && f.required} /> <span>{o}</span>
+                    </label>
+                  ))}
+                </fieldset>
+              ) : (
+                <>
+                  <label htmlFor={id}>{f.label}{f.required ? ' *' : ''}</label>
+                  {f.type === 'textarea' ? (
+                    <textarea rows={5} {...common} />
+                  ) : f.type === 'select' ? (
+                    <select {...common} defaultValue="">
+                      <option value="" disabled>Select…</option>
+                      {f.options?.map((o) => <option key={o} value={o}>{o}</option>)}
+                    </select>
+                  ) : (
+                    <input type={f.type} {...common} autoComplete={f.type === 'email' ? 'email' : f.type === 'tel' ? 'tel' : undefined} />
+                  )}
+                </>
+              )}
+              {f.help && <small>{f.help}</small>}
+              {err && <small id={`${id}-err`} className="form-error">{err}</small>}
+            </div>
+          )
+        })}
+      </div>
+      {state.status === 'error' && state.message && <p className="form-error" role="alert">{state.message}</p>}
+      <button className="btn" type="submit" disabled={pending}>{pending ? 'Sending…' : form.submitLabel || 'Submit'}</button>
+    </form>
+  )
+}

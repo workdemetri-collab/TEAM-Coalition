@@ -7,6 +7,7 @@ import {isImageWithAsset} from '@sanity/image-url'
 import {PortableText, type PortableTextComponents, type PortableTextBlock} from 'next-sanity'
 
 import ResolvedLink from '@/app/components/ResolvedLink'
+import FormEmbed from '@/app/components/FormEmbed'
 import Image from '@/app/components/SanityImage'
 import {rewriteMedia} from '@/lib/media'
 
@@ -22,6 +23,8 @@ const components: PortableTextComponents = {
         </figure>
       )
     },
+    formEmbed: ({value}: {value: {form?: {_ref?: string}}}) =>
+      value?.form?._ref ? <FormEmbed formId={value.form._ref} /> : null,
     htmlEmbed: ({value}: {value: {html?: string}}) => (
       <div className="embed" dangerouslySetInnerHTML={{__html: rewriteMedia(value?.html || '')}} />
     ),
