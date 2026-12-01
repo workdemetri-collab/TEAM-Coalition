@@ -37,7 +37,7 @@ export default function FormClient({form}: {form: PublicForm}) {
           if (f.type === 'heading') return <h3 key={f._key} className="form-heading">{f.label}</h3>
           if (f.type === 'note') return <p key={f._key} className="form-note">{f.label}</p>
           const id = `${form._id}-${f._key}`
-          const common = {id, name, required: f.required, 'aria-invalid': !!err, 'aria-describedby': err ? `${id}-err` : undefined}
+          const common = {id, name, required: f.required || f.type === 'email', 'aria-invalid': !!err, 'aria-describedby': err ? `${id}-err` : undefined}
           return (
             <div key={f._key} className={cls}>
               {f.type === 'checkbox' ? (
@@ -55,7 +55,7 @@ export default function FormClient({form}: {form: PublicForm}) {
                 </fieldset>
               ) : (
                 <>
-                  <label htmlFor={id}>{f.label}{f.required ? ' *' : ''}</label>
+                  <label htmlFor={id}>{f.label}{f.required || f.type === 'email' ? ' *' : ''}</label>
                   {f.type === 'textarea' ? (
                     <textarea rows={5} {...common} />
                   ) : f.type === 'select' ? (

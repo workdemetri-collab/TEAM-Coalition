@@ -69,7 +69,9 @@ export async function submitForm(_prev: FormState, formData: FormData): Promise<
     else if (f.type === 'checkbox') value = formData.get(name) ? 'Yes' : 'No'
     else value = String(formData.get(name) || '').trim().slice(0, 5000)
 
-    if (f.required && (value === '' || (f.type === 'checkbox' && value === 'No'))) {
+    // Email questions are always required so staff can reply to the person.
+    const mustHave = f.required || f.type === 'email'
+    if (mustHave && (value === '' || (f.type === 'checkbox' && value === 'No'))) {
       errors[f._key] = 'This is required.'
       continue
     }
@@ -94,10 +96,12 @@ export async function submitForm(_prev: FormState, formData: FormData): Promise<
   const table = answers
     .map((a) => `<tr><td style="padding:4px 12px 4px 0;vertical-align:top"><b>${esc(a.label)}</b></td><td>${esc(a.value) || '&nbsp;'}</td></tr>`)
     .join('')
+  // Lets subjects use answers, e.g. "Certification Card Request: {First name} {Last name}"
+  const fill = (t: string) => answers.reduce((acc, a) => acc.split(`{${a.label}}`).join(a.value.replace(/[\r\n]+/g, ' ')), t)
   if (form.notifyTo?.length) {
     await sendEmail({
       to: form.notifyTo,
-      subject: form.notifySubject || `New submission: ${form.title}`,
+      subject: fill(form.notifySubject || `New submission: ${form.title}`),
       html: `<p>${esc(form.title)}, ${esc(when)}</p><table>${table}</table>`,
       replyTo: personEmail || undefined,
     })
