@@ -3,6 +3,8 @@
 // (for example https://old.teamcoalition.org) and set NEXT_PUBLIC_MEDIA_BASE to it in Vercel.
 export const MEDIA_BASE = (process.env.NEXT_PUBLIC_MEDIA_BASE || 'https://teamcoalition.org').replace(/\/$/, '')
 
+export const LOGO_PATH = '/wp-content/uploads/2021/06/4-TEAM-Logo-Organizational-Full-Color-White-Border-Low-Res.jpg'
+
 export const media = (path: string) => `${MEDIA_BASE}${path}`
 
 /** Point /wp-content/uploads/... and /documents/... URLs inside imported HTML at the media host. */

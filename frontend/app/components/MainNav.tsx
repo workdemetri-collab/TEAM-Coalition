@@ -5,9 +5,9 @@ import {usePathname} from 'next/navigation'
 import {useEffect, useState} from 'react'
 
 import {NAV, UTILITY} from '@/lib/nav'
-import {media} from '@/lib/media'
+import {LOGO_PATH, media} from '@/lib/media'
 
-const LOGO = '/wp-content/uploads/2021/06/4-TEAM-Logo-Organizational-Full-Color-White-Border-Low-Res.jpg'
+const LOGO = LOGO_PATH
 
 function NavLink({href, external, children}: {href: string; external?: boolean; children: React.ReactNode}) {
   return external ? (
