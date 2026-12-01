@@ -5,11 +5,12 @@ import {PostCard, type PostCardData} from '@/app/components/Posts'
 import {sanityFetch} from '@/sanity/lib/live'
 import {newsListQuery} from '@/sanity/lib/queries'
 
-export const metadata: Metadata = {title: 'News'}
+export const metadata: Metadata = {title: 'News', alternates: {canonical: '/news'}}
 
 const PAGE_SIZE = 12
 const CATEGORIES = ['Press Release', 'RHIR', 'Responsibility Challenge', 'NFL', 'MLB', 'MLS', 'NASCAR', 'Anheuser-Busch', 'Aramark', 'Molson Coors']
-const YEARS = Array.from({length: 2026 - 2009 + 1}, (_, i) => String(2026 - i))
+const THIS_YEAR = new Date().getFullYear()
+const YEARS = Array.from({length: THIS_YEAR - 2009 + 1}, (_, i) => String(THIS_YEAR - i))
 
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) || ''
 
@@ -44,7 +45,7 @@ export default async function NewsPage(props: PageProps<'/news'>) {
     <>
       <div className="pagehead">
         <div className="wrap">
-          <nav className="crumbs">
+          <nav className="crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
           </nav>
           <h1>News</h1>

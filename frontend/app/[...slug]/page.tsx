@@ -31,9 +31,14 @@ export async function generateMetadata(props: PageProps<'/[...slug]'>): Promise<
     stega: false,
   })
 
+  const path = `/${toSlug(params.slug)}`
+  const title = page?.name || page?.heading || undefined
+  const description = page?.subheading || page?.heading || undefined
   return {
-    title: page?.name,
-    description: page?.heading,
+    title,
+    description,
+    alternates: {canonical: path},
+    openGraph: {type: 'website', url: path, title: title || undefined, description},
   } satisfies Metadata
 }
 

@@ -1,13 +1,12 @@
 import {MetadataRoute} from 'next'
-import {headers} from 'next/headers'
 
 import {sanityFetch} from '@/sanity/lib/live'
 import {sitemapData} from '@/sanity/lib/queries'
+import {SITE_URL} from '@/lib/site'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const {data} = await sanityFetch({query: sitemapData})
-  const host = (await headers()).get('host') as string
-  const base = process.env.NEXT_PUBLIC_SITE_URL || `https://${host}`
+  const base = SITE_URL
   const out: MetadataRoute.Sitemap = [
     {url: base, lastModified: new Date(), priority: 1, changeFrequency: 'monthly'},
     {url: `${base}/news`, lastModified: new Date(), priority: 0.7, changeFrequency: 'weekly'},
