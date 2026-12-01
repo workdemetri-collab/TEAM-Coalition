@@ -1,3 +1,4 @@
+// Public site address and basic site facts.
 // Single place that decides the public address of the site (used for canonical links, sitemap, robots, JSON-LD).
 // Set NEXT_PUBLIC_SITE_URL in Vercel once teamcoalition.org points here.
 export const SITE_URL = (
