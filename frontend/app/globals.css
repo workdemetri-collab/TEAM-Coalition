@@ -187,7 +187,10 @@ li.top.mobonly, .mobonly { display: none; }
 .embed .btn.alt { color: var(--link); }
 .people { display: grid; gap: 18px; margin: 1em 0; }
 .person { display: grid; grid-template-columns: 130px 1fr; gap: 20px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; }
-.person > img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid var(--brand2); margin: 0; }
+.person > img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid var(--brand2); margin: 0; grid-column: 1; grid-row: 1 / span 3; }
+.person > h3, .person > .role, .person > .org { grid-column: 2; }
+.person > details.bio { grid-column: 1 / -1; margin-top: 0.4em; }
+.person details.bio > summary { cursor: pointer; font-weight: 700; color: var(--brand2); }
 .person h3 { margin: 0 0 0.2em; }
 .person .role { font-weight: 700; color: var(--brand2); margin: 0 0 0.3em; }
 .person .org { color: var(--muted); margin: 0 0 0.6em; }
