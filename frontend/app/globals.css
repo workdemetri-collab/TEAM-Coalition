@@ -337,3 +337,44 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
   .cal-sub { margin-left: 0; }
   .cal-sub ul { right: auto; left: 0; }
 }
+
+/* ---------- light mode: dark chrome, white body, alternating cards ----------
+   In light mode the menu, sidebar, hero buttons and footer stay dark navy while the page body stays white with blue text. */
+@media (prefers-color-scheme: light) {
+  header.site,
+  .side,
+  footer.site,
+  .path {
+    --bg: #0a1330;
+    --surface: #101c42;
+    --ink: #eef2f8;
+    --muted: #a9b6cf;
+    --brand: #1c76ab;
+    --brand2: #5aa9d6;
+    --head: #eef2f8;
+    --link: #8cc4ea;
+    --line: #223260;
+  }
+  .side { background: var(--bg); border-left: 0; border-top: 3px solid var(--accent); border-radius: 18px; padding: 20px 18px; box-shadow: 0 8px 24px rgba(0, 38, 124, 0.18); }
+  .side details { border-top-color: var(--line); }
+  .path { border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); }
+  .path b { color: #fff; }
+  .path:hover { background: var(--surface); color: var(--ink); }
+  footer.site { border-top: 3px solid var(--accent); }
+
+  /* Cards alternate: white with blue text, then blue with white text. */
+  .card { background: #fff; box-shadow: 0 4px 16px rgba(0, 38, 124, 0.08); }
+  .card:nth-child(even) {
+    --ink: #fff;
+    --head: #fff;
+    --muted: #cfe0f5;
+    --link: #fff;
+    --brand2: #bcd9f2;
+    --line: #1c3f96;
+    background: #00267c;
+    border-color: #00267c;
+    color: #fff;
+  }
+  .card:nth-child(even) a { color: #fff; }
+  .card:nth-child(even) .btn.alt { color: #fff; border-color: #fff; }
+}
