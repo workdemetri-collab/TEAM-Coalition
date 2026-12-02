@@ -1,13 +1,41 @@
 'use client'
 
-import {useActionState, useState} from 'react'
+import {useActionState, useEffect, useState} from 'react'
 
 import {DISPLAY_ONLY, type PublicForm} from '@/lib/forms'
 import {submitForm, type FormState} from '@/app/forms/actions'
 
 const initial: FormState = {status: 'idle'}
 
-export default function FormClient({form}: {form: PublicForm}) {
+type DateChoice = {value: string; label: string}
+
+/** Dropdown of an event's upcoming dates (loaded when the form appears so it is always current). */
+function SessionDates({eventId, id, name, required, invalid, describedBy}: {eventId?: string; id: string; name: string; required: boolean; invalid: boolean; describedBy?: string}) {
+  const [dates, setDates] = useState<DateChoice[] | null>(null)
+  useEffect(() => {
+    if (!eventId) return
+    let live = true
+    fetch(`/api/events/dates?event=${encodeURIComponent(eventId)}`)
+      .then((r) => r.json())
+      .then((j) => live && setDates(j.dates || []))
+      .catch(() => live && setDates([]))
+    return () => {
+      live = false
+    }
+  }, [eventId])
+
+  if (!eventId) return <p className="form-note">No event is chosen for this question yet.</p>
+  if (dates === null) return <select id={id} name={name} disabled><option>Loading dates…</option></select>
+  if (dates.length === 0) return <p className="form-note">There are no open dates right now. Please check back soon.</p>
+  return (
+    <select id={id} name={name} required={required} aria-invalid={invalid} aria-describedby={describedBy} defaultValue="">
+      <option value="" disabled>Select a date…</option>
+      {dates.map((d) => <option key={d.value} value={d.value}>{d.label}</option>)}
+    </select>
+  )
+}
+
+export default function FormClient({form, defaultEventId}: {form: PublicForm; defaultEventId?: string}) {
   const [state, action, pending] = useActionState(submitForm, initial)
   const [started] = useState(() => Date.now())
 
@@ -23,6 +51,7 @@ export default function FormClient({form}: {form: PublicForm}) {
     <form action={action} className="tc-form" noValidate>
       <input type="hidden" name="_form" value={form._id} />
       <input type="hidden" name="_t" value={started} />
+      {defaultEventId && <input type="hidden" name="_event" value={defaultEventId} />}
       <div className="hp" aria-hidden="true">
         <label>
           Leave this empty <input type="text" name="website" tabIndex={-1} autoComplete="off" />
@@ -56,7 +85,16 @@ export default function FormClient({form}: {form: PublicForm}) {
               ) : (
                 <>
                   <label htmlFor={id}>{f.label}{f.required || f.type === 'email' ? ' *' : ''}</label>
-                  {f.type === 'textarea' ? (
+                  {f.type === 'eventDate' ? (
+                    <SessionDates
+                      eventId={f.event?._ref || defaultEventId}
+                      id={id}
+                      name={name}
+                      required={!!f.required}
+                      invalid={!!err}
+                      describedBy={err ? `${id}-err` : undefined}
+                    />
+                  ) : f.type === 'textarea' ? (
                     <textarea rows={5} {...common} />
                   ) : f.type === 'select' ? (
                     <select {...common} defaultValue="">
