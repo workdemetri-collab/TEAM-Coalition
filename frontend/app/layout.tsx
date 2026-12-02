@@ -13,7 +13,7 @@ import {sanityFetch, SanityLive} from '@/sanity/lib/live'
 import {settingsQuery} from '@/sanity/lib/queries'
 import {resolveOpenGraphImage} from '@/sanity/lib/utils'
 import {handleError} from '@/app/client-utils'
-import {LOGO_PATH, media} from '@/lib/media'
+import {LOGO_URL} from '@/lib/media'
 import {SITE_DESCRIPTION, SITE_NAME, SITE_URL} from '@/lib/site'
 
 /**
@@ -43,7 +43,7 @@ export async function generateMetadata(): Promise<Metadata> {
       default: title,
     },
     description,
-    icons: {icon: media(LOGO_PATH), apple: media(LOGO_PATH)},
+    icons: {icon: LOGO_URL, apple: LOGO_URL},
     alternates: {canonical: '/'},
     openGraph: {
       type: 'website',

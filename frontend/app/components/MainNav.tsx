@@ -5,9 +5,9 @@ import {usePathname} from 'next/navigation'
 import {useEffect, useState} from 'react'
 
 import {NAV, UTILITY} from '@/lib/nav'
-import {LOGO_PATH, media} from '@/lib/media'
+import {LOGO_URL} from '@/lib/media'
 
-const LOGO = LOGO_PATH
+const LOGO = LOGO_URL
 
 function NavLink({href, external, children}: {href: string; external?: boolean; children: React.ReactNode}) {
   return external ? (
@@ -44,7 +44,7 @@ export default function MainNav() {
       <div className="bar wrap">
         <Link className="logo" href="/" aria-label="TEAM Coalition home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={media(LOGO)} alt="TEAM Coalition" height={60} />
+          <img src={LOGO} alt="TEAM Coalition" height={60} />
           <span className="tag">Techniques for Effective Alcohol Management</span>
         </Link>
         <nav className={`main${open ? ' open' : ''}`} id="nav" aria-label="Main">
