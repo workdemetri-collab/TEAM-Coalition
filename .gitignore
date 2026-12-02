@@ -33,3 +33,6 @@ next-env.d.ts
 # VS Code
 .vscode
 .env*
+
+# image migration working files
+studio/image-migration-*.json
