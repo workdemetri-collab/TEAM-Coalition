@@ -355,6 +355,8 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
     --link: #8cc4ea;
     --line: #223260;
   }
+  header.site, .side, footer.site, .path { color: var(--ink); }
+  .side summary { color: var(--ink); }
   .side { background: var(--bg); border-left: 0; border-top: 3px solid var(--accent); border-radius: 18px; padding: 20px 18px; box-shadow: 0 8px 24px rgba(0, 38, 124, 0.18); }
   .side details { border-top-color: var(--line); }
   .path { border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28); }
@@ -377,4 +379,23 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
   }
   .card:nth-child(even) a { color: #fff; }
   .card:nth-child(even) .btn.alt { color: #fff; border-color: #fff; }
+
+  /* Home page sections alternate dark navy and white. */
+  .tone-dark {
+    --bg: #0a1330;
+    --surface: #101c42;
+    --ink: #eef2f8;
+    --muted: #a9b6cf;
+    --brand: #1c76ab;
+    --brand2: #5aa9d6;
+    --head: #eef2f8;
+    --link: #8cc4ea;
+    --line: #223260;
+    background: #0a1330;
+    color: var(--ink);
+  }
+  .split.flip.tone-dark > div:not(.ph) { background: #0a1330; }
+  .tone-dark .btn.alt { color: #fff; border-color: #fff; }
+  .tone-dark .chips a { background: #101c42; color: #eef2f8; border-color: #223260; }
+  .band.tone-white { background: #fff; }
 }
