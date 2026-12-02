@@ -1,6 +1,6 @@
 {
 "/about/bod-minutes-2022": "/about",
-"/about/calendar": "/about",
+"/about/calendar": "/news/calendar",
 "/about/collaboration": "/about",
 "/about/committee-structure": "/about",
 "/about/consumer-programs": "/about",
@@ -997,7 +997,6 @@
 "/news/archive/2014": "/news?year=2014",
 "/news/archive/2015": "/news?year=2015",
 "/news/archive/2016": "/news?year=2016",
-"/news/calendar": "/news",
 "/news/fy21-review-employee-training": "/news",
 "/news/fy21-review-finances": "/news",
 "/news/fy21-review-marketing-communications": "/news",

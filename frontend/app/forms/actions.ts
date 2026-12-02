@@ -2,7 +2,9 @@
 
 import {redirect} from 'next/navigation'
 
+import {expandEvent, formatWhen, type EventDoc} from '@/lib/events'
 import {DISPLAY_ONLY, type FormField} from '@/lib/forms'
+import {eventByIdQuery} from '@/sanity/lib/events'
 import {getWriteClient} from '@/sanity/lib/write'
 
 export type FormState = {status: 'idle' | 'error' | 'success'; message?: string; errors?: Record<string, string>}
@@ -74,6 +76,15 @@ export async function submitForm(_prev: FormState, formData: FormData): Promise<
     if (mustHave && (value === '' || (f.type === 'checkbox' && value === 'No'))) {
       errors[f._key] = 'This is required.'
       continue
+    }
+    if (value && f.type === 'eventDate') {
+      // The person picked one of the event's upcoming dates; keep a readable version of it.
+      const eventId = f.event?._ref || String(formData.get('_event') || '')
+      const ev = eventId ? await client.fetch<EventDoc | null>(eventByIdQuery, {id: eventId}) : null
+      const now = Date.now()
+      const hit = ev ? expandEvent(ev, now - 3 * 3600 * 1000, now + 400 * 24 * 3600 * 1000).find((o) => String(o.start) === value) : undefined
+      if (ev && hit) value = `${ev.title}: ${formatWhen(hit)}`
+      else errors[f._key] = 'That date is no longer available. Please choose another.'
     }
     if (value && f.type === 'email' && !EMAIL.test(value)) errors[f._key] = 'Enter a valid email address.'
     if (value && (f.type === 'select' || f.type === 'radio') && !f.options?.includes(value)) errors[f._key] = 'Choose one of the listed options.'

@@ -9,6 +9,7 @@ import {blockContent} from './objects/blockContent'
 import button from './objects/button'
 import {blockContentTextOnly} from './objects/blockContentTextOnly'
 import {htmlEmbed} from './objects/htmlEmbed'
+import {event} from './documents/event'
 import {form} from './documents/form'
 import {formSubmission} from './documents/formSubmission'
 import {formEmbed} from './objects/formEmbed'
@@ -22,6 +23,7 @@ export const schemaTypes = [
   page,
   post,
   person,
+  event,
   form,
   formSubmission,
   // Objects

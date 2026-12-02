@@ -1,6 +1,6 @@
 // Shared types for forms built in the Studio.
 export type FormFieldType =
-  | 'text' | 'textarea' | 'email' | 'tel' | 'number' | 'date'
+  | 'text' | 'textarea' | 'email' | 'tel' | 'number' | 'date' | 'eventDate'
   | 'select' | 'radio' | 'checkboxes' | 'checkbox' | 'heading' | 'note'
 
 export type FormField = {
@@ -8,6 +8,8 @@ export type FormField = {
   label: string
   type: FormFieldType
   options?: string[]
+  /** For "eventDate" questions: the event whose upcoming dates are offered. */
+  event?: {_ref: string}
   required?: boolean
   half?: boolean
   help?: string

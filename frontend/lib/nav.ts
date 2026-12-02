@@ -256,6 +256,10 @@ export const NAV: NavSection[] = [
             "label": "Latest News"
           },
           {
+            "href": "/news/calendar",
+            "label": "Calendar"
+          },
+          {
             "href": "/news?cat=Press%20Release",
             "label": "Press Releases"
           },
