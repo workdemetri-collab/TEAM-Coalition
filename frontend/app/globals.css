@@ -364,21 +364,7 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
   .path:hover { background: var(--surface); color: var(--ink); }
   footer.site { border-top: 3px solid var(--accent); }
 
-  /* Cards alternate: white with blue text, then blue with white text. */
   .card { background: #fff; box-shadow: 0 4px 16px rgba(0, 38, 124, 0.08); }
-  .card:nth-child(even) {
-    --ink: #fff;
-    --head: #fff;
-    --muted: #cfe0f5;
-    --link: #fff;
-    --brand2: #bcd9f2;
-    --line: #1c3f96;
-    background: #00267c;
-    border-color: #00267c;
-    color: #fff;
-  }
-  .card:nth-child(even) a { color: #fff; }
-  .card:nth-child(even) .btn.alt { color: #fff; border-color: #fff; }
 
   /* Home page sections alternate dark navy and white. */
   .tone-dark {
