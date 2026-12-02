@@ -392,4 +392,8 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
   .tone-dark .btn.alt { color: #fff; border-color: #fff; }
   .tone-dark .chips a { background: #101c42; color: #eef2f8; border-color: #223260; }
   .band.tone-white { background: #fff; }
+  .tone-dark .card { background: var(--surface); box-shadow: none; }
+  .tone-dark .meta { color: var(--muted); }
 }
+/* Pictures inside page text never take over the whole screen. */
+.prose img { max-height: 420px; width: auto; max-width: 100%; object-fit: contain; }

@@ -165,7 +165,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="wrap pad">
+      <section className="tone-dark">
+        <div className="wrap pad">
         <h2>Latest news</h2>
         <div className="cards">
           {posts.map((p) => (
@@ -187,6 +188,7 @@ export default async function HomePage() {
             All news
           </Link>
         </p>
+        </div>
       </section>
 
       <section className="band tone-dark">
