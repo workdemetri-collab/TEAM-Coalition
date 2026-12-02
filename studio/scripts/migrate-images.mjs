@@ -24,7 +24,7 @@ const PATTERN =
 const IMAGE_EXT = /\.(jpe?g|png|gif|webp|svg)$/i
 const NO_AUTO_FORMAT = /\.(gif|svg)$/i
 
-const toPath = (match) => match.replace(/^https?:\/\/(?:www\.)?teamcoalition\.org/, '')
+const toPath = (match) => match.replace(/^https?:\/\/(?:www\.)?teamcoalition\.org/, '').replace(/\/+(?=$|[?#])/, '')
 
 // Visit every string value inside a value and let fn(string) return a new string.
 function mapStrings(value, fn) {
@@ -115,21 +115,33 @@ writeFileSync(`image-migration-backup-${stamp}.json`, JSON.stringify(docs, null,
 const rewrite = (s) =>
   s.replace(PATTERN, (m) => {
     const full = toPath(m)
-    const [path, ...rest] = full.split(/([?#])/)
+    const path = full.split(/[?#]/)[0]
     const url = map[path]
     if (!url) return m
     return NO_AUTO_FORMAT.test(path) || !IMAGE_EXT.test(path) ? url : url + '?auto=format'
   })
+
+async function commitWithRetry(patch) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await patch.commit()
+    } catch (err) {
+      if (attempt >= 5 || ![429, 500, 502, 503, 504].includes(err.statusCode)) throw err
+      await new Promise((r) => setTimeout(r, 3000 * attempt))
+    }
+  }
+}
 
 let updated = 0
 for (const d of docs) {
   const set = {}
   if (d.content) set.content = mapStrings(d.content, rewrite)
   if (d.pageBuilder) set.pageBuilder = mapStrings(d.pageBuilder, rewrite)
-  const before = JSON.stringify({content: d.content, pageBuilder: d.pageBuilder})
-  const after = JSON.stringify({content: set.content, pageBuilder: set.pageBuilder})
-  if (before === after) continue
-  await client.patch(d._id).set(set).commit()
+  const changed =
+    (set.content && JSON.stringify(set.content) !== JSON.stringify(d.content)) ||
+    (set.pageBuilder && JSON.stringify(set.pageBuilder) !== JSON.stringify(d.pageBuilder))
+  if (!changed) continue
+  await commitWithRetry(client.patch(d._id).set(set))
   updated++
   if (updated % 25 === 0) console.log(`  ${updated} documents updated`)
 }

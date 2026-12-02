@@ -3,27 +3,26 @@ import Link from 'next/link'
 import DateComponent from '@/app/components/Date'
 import {sanityFetch} from '@/sanity/lib/live'
 import {latestPostsQuery} from '@/sanity/lib/queries'
-import {media} from '@/lib/media'
 
 const MEMBERS = [
-  ['/wp-content/uploads/2010/05/New-ABF-on-white-website-e1766150161803.png', 'Anheuser-Busch'],
-  ['/wp-content/uploads/2014/09/logo-aramark-e1447454765747.jpg', 'Aramark'],
-  ['/wp-content/uploads/2014/09/bilogo1-e1447454967864.jpg', 'Beer Institute'],
-  ['/wp-content/uploads/2014/09/BrownFormanLogo-e1447454238746.jpg', 'Brown-Forman'],
-  ['/wp-content/uploads/2015/11/ConstellationBrands150x150.jpg', 'Constellation Brands'],
-  ['/wp-content/uploads/2015/05/HeinekenUSA-e1447455613695.jpg', 'Heineken USA'],
-  ['/wp-content/uploads/2016/08/IAVM2016.jpg', 'IAVM'],
-  ['/wp-content/uploads/2010/11/LegendsGlobal-e1766150070700.webp', 'Legends'],
-  ['/wp-content/uploads/2017/02/LiveNation2017-e1553200660141.jpg', 'Live Nation'],
-  ['/wp-content/uploads/2011/08/MLS-e1447455510720.jpg', 'MLS'],
-  ['/wp-content/uploads/2016/12/nascar2017-300x300-e1553200725836.jpg', 'NASCAR'],
-  ['/wp-content/uploads/2014/09/nba-e1447455328469.jpg', 'NBA'],
-  ['/wp-content/uploads/2009/12/NBWA.png', 'NBWA'],
-  ['/wp-content/uploads/2011/03/NewNCAA21.png', 'NCAA'],
-  ['/wp-content/uploads/2014/09/logo-nfl-e1447455209181.jpg', 'NFL'],
-  ['/wp-content/uploads/2014/09/logo-nhl-e1447455104201.jpg', 'NHL'],
-  ['/wp-content/uploads/2010/10/2025-ovg-logo-e1766150119586.png', 'OVG'],
-  ['/wp-content/uploads/2014/09/SMALogo-e1447453217114.jpg', 'SMA'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/ba5b089eeaa668a37ffdef2c05148667bc74aede-150x150.png', 'Anheuser-Busch'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/7fd7b93a234e9fe0bb1ca34721df57f5fd624159-150x150.jpg', 'Aramark'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/fcd0d96de2b31b450a910907355ca26cd063adca-150x150.jpg', 'Beer Institute'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/7d5b6b87534e29648d03f0ccdfd15592f04c9fa8-150x150.jpg', 'Brown-Forman'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/2f3576a6754423df21905313e830503798febc95-150x150.jpg', 'Constellation Brands'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/8c3b95c9a9659d20cfa731e1489cf423a6c34d64-150x150.jpg', 'Heineken USA'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/7e13e79096a0bc9b4bf294c5d53bd8d840d46407-150x150.jpg', 'IAVM'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/a61e2a218a49bdec9491f59aae8dcd322ef85b1a-150x150.webp', 'Legends'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/3117ff1b877dcd2f34b97e7862d5eccd23ff3350-150x150.jpg', 'Live Nation'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/3e6d52b37744a225d509bc136b9ab77762f058c4-150x150.jpg', 'MLS'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/064e68e2844e041c957ebbfb5fa26efff61a05dd-150x150.jpg', 'NASCAR'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/b8000726430b264b25b443fe3f34b9cbbe5c59be-150x150.jpg', 'NBA'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/94847cf539d20d75d4c826ed326d2592aca418c0-150x150.png', 'NBWA'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/c8d3301bd66af2a7897768283feaefb8299c02ae-150x150.png', 'NCAA'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/1194013d141a4959a95556532f36e173a8990dfc-150x150.jpg', 'NFL'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/de8a312943b81b839d00007ced56d447131e4bf4-150x150.jpg', 'NHL'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/fb8493d98d86012217899773efaea12f11661f0d-150x150.png', 'OVG'],
+  ['https://cdn.sanity.io/images/z38jqlwa/production/6e64beba59d5ac1b0642a112d1b8881b0abb9ca9-150x150.jpg', 'SMA'],
 ]
 
 const LEAGUES = [
@@ -210,7 +209,7 @@ export default async function HomePage() {
           {MEMBERS.map(([path, name]) => (
             <Link key={path} href="/about/members-and-partners" tabIndex={-1}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={media(path)} alt={name} loading="lazy" />
+              <img src={path} alt={name} loading="lazy" />
             </Link>
           ))}
         </div>
