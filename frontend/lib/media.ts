@@ -16,5 +16,5 @@ export const media = (path: string) => `${MEDIA_BASE}${path}`
 export function rewriteMedia(html: string): string {
   return html
     .replace(/(["'(])(\/(?:wp-content\/uploads|documents)\/)/g, (_m, q: string, p: string) => `${q}${MEDIA_BASE}${p}`)
-    .replace(/(https:\/\/cdn\.sanity\.io\/images\/[\w-]+\/[\w-]+\/[\w-]+\.(?:jpe?g|png|webp))\?auto=format(?=["'\s)])/g, '$1?auto=format&w=1200&q=80')
+    .replace(/(https:\/\/cdn\.sanity\.io\/images\/[\w-]+\/[\w-]+\/[\w-]+\.(?:jpe?g|png|webp))\?auto=format(?=["'\s)])/g, '$1?auto=format&w=1200&q=80&fit=max')
 }
