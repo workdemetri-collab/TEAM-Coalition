@@ -396,4 +396,4 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
   .tone-dark .meta { color: var(--muted); }
 }
 /* Pictures inside page text never take over the whole screen. */
-.prose img { max-height: 420px; width: auto; max-width: 100%; object-fit: contain; }
+.prose :not(.person):not(.gallery) > img { max-height: 420px; width: auto; max-width: 100%; object-fit: contain; }
