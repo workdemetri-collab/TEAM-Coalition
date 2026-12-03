@@ -92,7 +92,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="pad-lg">
+      <section className="pad-lg tone-dark">
         <div className="wrap vgrid">
           <div>
             <div className="eyebrow">TEAM Training Introduction Video 2026</div>
@@ -130,7 +130,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="split flip">
+      <section className="split flip tone-dark">
         <div className="ph fans" role="img" aria-label="Fans at a stadium" />
         <div>
           <div className="eyebrow">Fan programs</div>
@@ -145,7 +145,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="band">
+      <section className="band tone-white">
         <div className="wrap">
           <h2>How training works</h2>
           <div className="cards steps">
@@ -165,7 +165,8 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="wrap pad">
+      <section className="tone-dark">
+        <div className="wrap pad">
         <h2>Latest news</h2>
         <div className="cards">
           {posts.map((p) => (
@@ -187,9 +188,10 @@ export default async function HomePage() {
             All news
           </Link>
         </p>
+        </div>
       </section>
 
-      <section className="band">
+      <section className="band tone-dark">
         <div className="wrap center">
           <h2>Sweepstakes with your favorite leagues</h2>
           <div className="chips linkchips">
