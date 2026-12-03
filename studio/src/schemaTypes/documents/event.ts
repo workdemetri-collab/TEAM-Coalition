@@ -111,6 +111,13 @@ export const event = defineType({
           description: 'Optional last date. Leave empty to repeat with no end date.',
           type: 'date',
           hidden: ({parent}) => !parent?.frequency || parent.frequency === 'none',
+          validation: (r) =>
+            r.custom((until, ctx) => {
+              const start = (ctx.document as {start?: string} | undefined)?.start
+              return until && start && until < start.slice(0, 10)
+                ? 'This date is before the event starts, so nothing would show. Check the year.'
+                : true
+            }),
         }),
       ],
     }),
