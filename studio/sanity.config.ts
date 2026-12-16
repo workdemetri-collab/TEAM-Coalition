@@ -73,6 +73,23 @@ export default defineConfig({
             route: '/posts/:slug',
             filter: `_type == "post" && slug.current == $slug || _id == $slug`,
           },
+          // Fans Don't Let Fans Drive Drunk section: venues, pages, league pages and standings
+          {
+            route: '/fdlfdd/:a/standings',
+            filter: `_type == "fdStandings" && league == $a`,
+          },
+          {
+            route: '/fdlfdd/:a',
+            filter: `(_type == "fdLeague" && slug == $a) || (_type in ["fdVenue", "fdPage"] && path == $a)`,
+          },
+          {
+            route: '/fdlfdd/:a/:b',
+            filter: `_type in ["fdVenue", "fdPage"] && path == $a + "/" + $b`,
+          },
+          {
+            route: '/fdlfdd/:a/:b/:c',
+            filter: `_type in ["fdVenue", "fdPage"] && path == $a + "/" + $b + "/" + $c`,
+          },
           // Pages can be nested (for example "training/state-laws"), so match up to four levels
           {
             route: '/:a',
@@ -111,6 +128,22 @@ export default defineConfig({
                 },
               ],
             }),
+          }),
+          fdVenue: defineLocations({
+            select: {title: 'title', path: 'path'},
+            resolve: (doc) => ({locations: [{title: doc?.title || 'Untitled', href: `/fdlfdd/${doc?.path}`}]}),
+          }),
+          fdPage: defineLocations({
+            select: {title: 'title', path: 'path'},
+            resolve: (doc) => ({locations: [{title: doc?.title || 'Untitled', href: `/fdlfdd/${doc?.path}`}]}),
+          }),
+          fdLeague: defineLocations({
+            select: {title: 'title', slug: 'slug'},
+            resolve: (doc) => ({locations: [{title: doc?.title || 'Untitled', href: `/fdlfdd/${doc?.slug}`}]}),
+          }),
+          fdStandings: defineLocations({
+            select: {league: 'league'},
+            resolve: (doc) => ({locations: [{title: `${String(doc?.league || '').toUpperCase()} standings`, href: `/fdlfdd/${doc?.league}/standings`}]}),
           }),
           post: defineLocations({
             select: {

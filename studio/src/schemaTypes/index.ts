@@ -13,6 +13,7 @@ import {event} from './documents/event'
 import {form} from './documents/form'
 import {formSubmission} from './documents/formSubmission'
 import {formEmbed} from './objects/formEmbed'
+import {fdTypes} from './documents/fdlfdd'
 
 // Export an array of all the schema types.  This is used in the Sanity Studio configuration. https://www.sanity.io/docs/studio/schema-types
 
@@ -26,6 +27,7 @@ export const schemaTypes = [
   event,
   form,
   formSubmission,
+  ...fdTypes,
   // Objects
   button,
   blockContent,

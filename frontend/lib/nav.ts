@@ -351,6 +351,43 @@ export const NAV: NavSection[] = [
   }
 ]
 
+export const FDLFDD_NAV: NavSection = {
+  title: 'FDLFDD',
+  href: '/fdlfdd',
+  groups: [
+    {
+      title: 'Leagues',
+      links: [
+        {href: '/fdlfdd/nfl', label: 'NFL'},
+        {href: '/fdlfdd/mlb', label: 'MLB'},
+        {href: '/fdlfdd/nba', label: 'NBA'},
+        {href: '/fdlfdd/nhl', label: 'NHL'},
+        {href: '/fdlfdd/mls', label: 'MLS'},
+      ],
+    },
+    {
+      title: 'Venues & events',
+      links: [
+        {href: '/fdlfdd/nascar', label: 'NASCAR'},
+        {href: '/fdlfdd/live-nation', label: 'Live Nation'},
+        {href: '/fdlfdd/ncaa', label: 'NCAA'},
+        {href: '/fdlfdd/sma', label: 'SMA'},
+      ],
+    },
+    {
+      title: 'Standings',
+      links: [
+        {href: '/fdlfdd/nfl/standings', label: 'NFL standings'},
+        {href: '/fdlfdd/mlb/standings', label: 'MLB standings'},
+        {href: '/fdlfdd/nba/standings', label: 'NBA standings'},
+        {href: '/fdlfdd/nhl/standings', label: 'NHL standings'},
+        {href: '/fdlfdd/mls/standings', label: 'MLS standings'},
+      ],
+    },
+  ],
+}
+NAV.push(FDLFDD_NAV)
+
 export const UTILITY: {href: string; label: string; external?: boolean}[] = [
   {href: 'https://trainingdatabase.teamcoalition.org/', label: 'Trainer Login', external: true},
   {href: 'http://fansdontletfansdrivedrunk.org/', label: 'Fans Don’t Let Fans Drive Drunk', external: true},
