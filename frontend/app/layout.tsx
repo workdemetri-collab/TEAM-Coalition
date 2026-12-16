@@ -2,12 +2,14 @@ import './globals.css'
 
 import {SpeedInsights} from '@vercel/speed-insights/next'
 import type {Metadata} from 'next'
-import {draftMode} from 'next/headers'
+import {draftMode, headers} from 'next/headers'
 import {VisualEditing} from 'next-sanity/visual-editing'
 import {Toaster} from 'sonner'
 
 import DraftModeToast from '@/app/components/DraftModeToast'
 import Footer from '@/app/components/Footer'
+import FdFooter from '@/app/components/FdFooter'
+import FdNav from '@/app/components/FdNav'
 import Header from '@/app/components/Header'
 import {sanityFetch, SanityLive} from '@/sanity/lib/live'
 import {settingsQuery} from '@/sanity/lib/queries'
@@ -63,6 +65,7 @@ const FONT_CSS =
 
 export default async function RootLayout({children}: LayoutProps<'/'>) {
   const {isEnabled: isDraftMode} = await draftMode()
+  const isFd = (await headers()).get('x-fd') === '1'
 
   return (
     <html lang="en">
@@ -99,9 +102,9 @@ export default async function RootLayout({children}: LayoutProps<'/'>) {
           )}
           {/* The <SanityLive> component is responsible for making all sanityFetch calls in your application live, so should always be rendered. */}
           <SanityLive onError={handleError} />
-          <Header />
+          {isFd ? <FdNav /> : <Header />}
           <main id="main">{children}</main>
-          <Footer />
+          {isFd ? <FdFooter /> : <Footer />}
         </div>
         <SpeedInsights />
       </body>
