@@ -125,7 +125,7 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
             <LeagueNav slug={l.slug} title={l.title} here="home" />
           </div>
         </section>
-        <div className="wrap fd-section">
+        <div className="wrap fd-section fd-divs">
           {(l.divisions || []).map((d) => (
             <section key={d._key} className="fd-div">
               {d.title && <h2>{d.title}</h2>}
