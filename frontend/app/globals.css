@@ -528,7 +528,7 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
   .fd-div h2 { color: var(--fd-muted); }
   .fd-tiles a, .fd-tiles .fd-tile { background: #0b1020; border-color: #0b1020; color: #fff; }
   .fd-tiles a:hover { color: #fff; background: #0b1020; border-color: var(--fd-accent); }
-  .fd-venue-logo { background: #0b1020; padding: 6px; border-radius: 16px; }
+  .fd-venue-logo { mix-blend-mode: normal; background: #000; padding: 0; border-radius: 16px; }
   .fd-acc > summary { color: var(--fd-ink); }
   .fd-acc > summary::after { color: var(--fd-t); }
   .fd-acc-body .fd-acc { background: var(--fd-bg); }
