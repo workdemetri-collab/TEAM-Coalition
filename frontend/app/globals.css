@@ -509,3 +509,32 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
 @media (min-width: 1000px) { .fd-bars { grid-template-columns: 1fr 1fr; gap: 4px 36px; } }
 .fd-leagues { gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .fd-leagues a { padding: 14px 16px; }
+
+/* ---- FDLFDD light mode: pale page, team color kept as the accent, logos on dark badges ---- */
+@media (prefers-color-scheme: light) {
+  .fd { --fd-bg: #f3f6fb; --fd-card: #fff; --fd-line: #d5deec; --fd-ink: #16243d; --fd-muted: #4d5b72;
+    --fd-t: color-mix(in srgb, var(--fd-accent) 62%, #000); }
+  .fd h1, .fd h2, .fd h3, .fd h4 { color: var(--fd-ink); }
+  .fd .fd-group h4 { color: #fff; }
+  .fd a { color: var(--fd-t); }
+  .fd a:hover { color: var(--fd-ink); }
+  .fd-hero { background: radial-gradient(1100px 380px at 15% -20%, color-mix(in srgb, var(--fd-accent) 24%, transparent), transparent), #fff; }
+  .fd-lead strong { color: var(--fd-ink); }
+  .fd-eyebrow, .fd-eyebrow a { color: var(--fd-t); }
+  .fd-subnav a { background: #fff; color: var(--fd-ink); }
+  .fd-subnav a:hover, .fd-subnav a[aria-current] { color: var(--fd-ink); background: color-mix(in srgb, var(--fd-accent) 18%, #fff); }
+  .fd-leagues a strong { color: var(--fd-ink); }
+  .fd-leagues a span { color: var(--fd-t); }
+  .fd-div h2 { color: var(--fd-muted); }
+  .fd-tiles a, .fd-tiles .fd-tile { background: #0b1020; border-color: #0b1020; color: #fff; }
+  .fd-tiles a:hover { color: #fff; background: #0b1020; border-color: var(--fd-accent); }
+  .fd-venue-logo { background: #0b1020; padding: 6px; border-radius: 16px; }
+  .fd-acc > summary { color: var(--fd-ink); }
+  .fd-acc > summary::after { color: var(--fd-t); }
+  .fd-acc-body .fd-acc { background: var(--fd-bg); }
+  .fd-group dt { color: var(--fd-t); }
+  .fd-bullets li::marker, .fd-html li::marker { color: var(--fd-t); }
+  .fd-bars .bar { background: #e3e9f3; }
+  .fd-table th { color: var(--fd-muted); }
+  .fd .prose, .fd-html { color: var(--fd-ink); }
+}
