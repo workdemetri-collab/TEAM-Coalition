@@ -200,8 +200,10 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
         <section className="fd-hero small">
           <div className="wrap fd-venue-head">
             {imgUrl(v.logo, 240) && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="fd-venue-logo" src={imgUrl(v.logo, 240)} alt="" />
+              <span className="fd-venue-logo">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={imgUrl(v.logo, 240)} alt="" />
+              </span>
             )}
             <div>
               <p className="fd-eyebrow">
