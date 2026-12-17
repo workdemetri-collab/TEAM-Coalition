@@ -152,6 +152,16 @@ export const form = defineType({
       group: 'delivery',
       type: 'string',
     }),
+    defineField({
+      name: 'venueAccessKey',
+      title: 'Venue access key',
+      description:
+        'Give a venue the link  https://<website>/entries/<Form ID>?key=<this key>  and they can see and download the entries of THIS form only. Change the key to cut off access.',
+      group: 'delivery',
+      type: 'string',
+      initialValue: () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join(''),
+      validation: (r) => r.min(16).warning('Use at least 16 characters so it cannot be guessed.'),
+    }),
     defineField({name: 'store', title: 'Keep submissions in the Studio', type: 'boolean', initialValue: true, group: 'delivery'}),
   ],
   preview: {select: {title: 'title', subtitle: 'slug.current'}},
