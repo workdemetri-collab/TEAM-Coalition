@@ -575,3 +575,6 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
 .tc-form.guided .form-field .check input { width: 26px; height: 26px; flex: none; }
 .tc-form.guided .btn { min-height: 56px; font-size: 1.1rem; padding-left: 1.8em; padding-right: 1.8em; flex: 1; }
 .form-success.big { font-size: 1.2rem; font-weight: 700; text-align: center; padding: 2em 1.2em; max-width: 34rem; margin-left: auto; margin-right: auto; }
+.form-field label.choice { display: flex; margin: 0; font-weight: 800; }
+.tc-form.guided .form-field label.choice { font-size: 1.05rem; }
+.choice::before { display: block; }
