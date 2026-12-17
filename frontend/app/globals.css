@@ -542,3 +542,36 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
 .fd-venue-logo { mix-blend-mode: normal; padding: 0; display: block; width: 92px; height: 92px; flex: none; border-radius: 18px; overflow: hidden; background: linear-gradient(160deg, #173b86, #0a1a45); box-shadow: 0 2px 10px rgba(0, 38, 124, 0.25); isolation: isolate; }
 .fd-venue-logo img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: screen; padding: 8px; }
 @media (prefers-color-scheme: dark) { .fd-venue-logo { background: linear-gradient(160deg, #12306e, #0a1330); } }
+
+/* ---- Forms: email shortcuts, big tap buttons and the guided one-screen-at-a-time layout ---- */
+.email-hints { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.email-hints button { font: inherit; font-size: 0.9rem; font-weight: 700; padding: 0.45em 0.85em; border-radius: 999px; border: 1px solid var(--line, #9aa7bd); background: var(--surface, #f2f5fb); color: inherit; cursor: pointer; }
+.email-hints button:hover { border-color: var(--brand, #00267c); }
+.choice-set { border: 0; padding: 0; margin: 0; }
+.choice-set legend { font-weight: 800; font-size: 1.15rem; margin-bottom: 0.7em; }
+.choice-grid { display: grid; gap: 12px; }
+.choice { position: relative; display: flex; align-items: center; gap: 0.8em; min-height: 62px; padding: 0.9em 1.1em; border: 2px solid var(--line, #9aa7bd); border-radius: 14px; background: var(--bg, #fff); font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.25; cursor: pointer; transition: background 0.12s, border-color 0.12s, color 0.12s; -webkit-tap-highlight-color: transparent; }
+.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choice::before { content: ''; flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid currentColor; opacity: 0.6; }
+.choice.age::before { border-radius: 7px; }
+.choice:has(input:checked) { background: var(--brand, #00267c); border-color: var(--brand, #00267c); color: #fff; }
+.choice:has(input:checked)::before { background: #fff radial-gradient(circle, var(--brand, #00267c) 45%, transparent 50%); opacity: 1; border-color: #fff; }
+.choice.age:has(input:checked)::before { background: #fff; box-shadow: inset 0 0 0 4px var(--brand, #00267c); }
+.choice:has(input:focus-visible) { outline: 3px solid var(--accent, #e8a33d); outline-offset: 2px; }
+.form-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn.ghost { background: transparent; color: inherit; border: 2px solid var(--line, #9aa7bd); }
+.form-links { margin-top: 1.4em; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.9rem; }
+.form-steps { list-style: none; display: flex; gap: 6px; padding: 0; margin: 0 0 1.2em; }
+.form-steps li { height: 6px; flex: 1; border-radius: 3px; background: var(--line, #cfd7e6); }
+.form-steps li.on, .form-steps li.done { background: var(--brand, #00267c); }
+.form-banner { display: block; width: 100%; height: auto; border-radius: 14px; margin-bottom: 1.2em; }
+.tc-form.guided { max-width: 34rem; margin-left: auto; margin-right: auto; }
+.tc-form.guided .form-grid { grid-template-columns: 1fr; gap: 1.2em; }
+.tc-form.guided .form-grid[hidden] { display: none; }
+.tc-form.guided .form-field.half { grid-column: auto; }
+.tc-form.guided .form-field label:not(.check):not(.choice), .tc-form.guided .form-field legend { font-size: 1.05rem; }
+.tc-form.guided .form-field input[type="text"], .tc-form.guided .form-field input[type="email"], .tc-form.guided .form-field input[type="tel"], .tc-form.guided .form-field select { font-size: 1.15rem; padding: 0.85em 0.95em; border-width: 2px; border-radius: 12px; }
+.tc-form.guided .form-field .check { align-items: center; font-size: 1rem; gap: 0.8em; }
+.tc-form.guided .form-field .check input { width: 26px; height: 26px; flex: none; }
+.tc-form.guided .btn { min-height: 56px; font-size: 1.1rem; padding-left: 1.8em; padding-right: 1.8em; flex: 1; }
+.form-success.big { font-size: 1.2rem; font-weight: 700; text-align: center; padding: 2em 1.2em; max-width: 34rem; margin-left: auto; margin-right: auto; }

@@ -68,13 +68,13 @@ export async function submitForm(_prev: FormState, formData: FormData): Promise<
     const name = `f_${f._key}`
     let value = ''
     if (f.type === 'checkboxes') value = formData.getAll(name).map(String).filter((v) => f.options?.includes(v)).join(', ')
-    else if (f.type === 'checkbox') value = formData.get(name) ? 'Yes' : 'No'
+    else if (f.type === 'checkbox' || f.type === 'age21') value = formData.get(name) ? 'Yes' : 'No'
     else value = String(formData.get(name) || '').trim().slice(0, 5000)
 
     // Email questions are always required so staff can reply to the person.
-    const mustHave = f.required || f.type === 'email'
-    if (mustHave && (value === '' || (f.type === 'checkbox' && value === 'No'))) {
-      errors[f._key] = 'This is required.'
+    const mustHave = f.required || f.type === 'email' || f.type === 'age21'
+    if (mustHave && (value === '' || ((f.type === 'checkbox' || f.type === 'age21') && value === 'No'))) {
+      errors[f._key] = f.type === 'age21' ? 'You must be 21 or older to take this pledge.' : 'This is required.'
       continue
     }
     if (value && f.type === 'eventDate') {
@@ -87,7 +87,7 @@ export async function submitForm(_prev: FormState, formData: FormData): Promise<
       else errors[f._key] = 'That date is no longer available. Please choose another.'
     }
     if (value && f.type === 'email' && !EMAIL.test(value)) errors[f._key] = 'Enter a valid email address.'
-    if (value && (f.type === 'select' || f.type === 'radio') && !f.options?.includes(value)) errors[f._key] = 'Choose one of the listed options.'
+    if (value && (f.type === 'select' || f.type === 'radio' || f.type === 'buttons') && !f.options?.includes(value)) errors[f._key] = 'Choose one of the listed options.'
     if (f.type === 'email' && !personEmail && EMAIL.test(value)) personEmail = value
     answers.push({label: f.label, value})
   }
