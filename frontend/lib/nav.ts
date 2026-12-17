@@ -124,6 +124,10 @@ export const NAV: NavSection[] = [
           {
             "href": "/sweepstakes/raise-one-million-arms",
             "label": "Raise One Million ARMs"
+          },
+          {
+            "href": "/fans-dont-let-fans-drive-drunk",
+            "label": "Fans Don't Let Fans Drive Drunk"
           }
         ]
       },

@@ -19,6 +19,7 @@ import {
   type FdVenue,
 } from '@/lib/fdlfdd'
 import Blocks from '../components/Blocks'
+import Side from '../components/Side'
 import {Bars, SeasonTotal, Table} from '../components/Standings'
 
 const fmt = (n?: number | null) => (n == null ? '' : n.toLocaleString('en-US'))
@@ -125,7 +126,9 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
             <LeagueNav slug={l.slug} title={l.title} here="home" />
           </div>
         </section>
-        <div className="wrap fd-section fd-divs">
+        <div className="wrap fd-section fd-with-side">
+          <Side current={l.slug} />
+          <div className="fd-main fd-divs">
           {(l.divisions || []).map((d) => (
             <section key={d._key} className="fd-div">
               {d.title && <h2>{d.title}</h2>}
@@ -138,6 +141,7 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
               </ul>
             </section>
           ))}
+          </div>
         </div>
       </div>
     )
@@ -166,7 +170,9 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
             <LeagueNav slug={r.league} title={lt} here="standings" />
           </div>
         </section>
-        <div className="wrap fd-section">
+        <div className="wrap fd-section fd-with-side">
+          <Side current={r.league} />
+          <div className="fd-main">
           {current && <Bars season={current} />}
           {previous.length > 0 && (
             <>
@@ -186,6 +192,7 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
               </div>
             </>
           )}
+          </div>
         </div>
       </div>
     )
@@ -214,7 +221,9 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
             </div>
           </div>
         </section>
-        <div className="wrap fd-section fd-narrow">
+        <div className="wrap fd-section fd-with-side">
+          <Side current={v.league} />
+          <div className="fd-main">
           {(v.sections || []).map((s, i) =>
             s.title ? (
               <details key={s._key} className="fd-acc" open={i === 0}>
@@ -229,6 +238,7 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
               </div>
             ),
           )}
+          </div>
         </div>
       </div>
     )
@@ -248,8 +258,11 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
           {known && <LeagueNav slug={lg} title={leagueTitle(lg)} />}
         </div>
       </section>
-      <div className="wrap fd-section fd-narrow">
-        <div className="fd-html prose" dangerouslySetInnerHTML={{__html: fdHtml(p.html)}} />
+      <div className="wrap fd-section fd-with-side">
+        <Side current={known ? lg : undefined} />
+        <div className="fd-main">
+          <div className="fd-html prose" dangerouslySetInnerHTML={{__html: fdHtml(p.html)}} />
+        </div>
       </div>
     </div>
   )
