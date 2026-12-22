@@ -26,9 +26,7 @@ const group = (slugs: string[]) =>
   slugs.map((s) => L.find((l) => l.slug === s)!).map((l) => ({title: l.title, links: links(l)}))
 
 export const FD_NAV = [
-  {title: 'Pro Sports', href: '/fdlfdd', groups: group(['nfl', 'mlb', 'nba', 'nhl', 'mls'])},
-  {title: 'Racing & Concerts', href: '/fdlfdd', groups: group(['nascar', 'live-nation'])},
-  {title: 'College & Stadiums', href: '/fdlfdd', groups: group(['ncaa', 'sma'])},
+  {title: 'Leagues & Venues', href: '/fdlfdd', groups: group(['nfl', 'mlb', 'nba', 'nhl', 'mls', 'nascar', 'live-nation', 'ncaa', 'sma'])},
   {
     title: 'Standings',
     href: '/fdlfdd/nfl/standings',
