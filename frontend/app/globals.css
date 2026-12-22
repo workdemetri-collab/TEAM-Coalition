@@ -598,3 +598,29 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
 }
 @media (prefers-color-scheme: light) { .fd-side a { color: var(--fd-ink); } .fd-side a:hover, .fd-side a[aria-current] { color: var(--fd-t); } }
 .fd-main, .fd-side { min-width: 0; }
+
+/* ---- FDLFDD standings: leaderboard ---- */
+.fd-seasons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.fd-seasons button { font: inherit; font-weight: 700; cursor: pointer; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--fd-line); background: var(--fd-card); color: var(--fd-ink); display: inline-flex; align-items: baseline; gap: 6px; }
+.fd-seasons button small { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+.fd-seasons button:hover { border-color: var(--fd-accent); }
+.fd-seasons button[aria-selected='true'] { background: var(--fd-accent); border-color: var(--fd-accent); color: #fff; }
+.fd-total { display: flex; flex-direction: column; margin: 0 0 26px; }
+.fd-total b { font-family: var(--font-head); font-size: clamp(2.6rem, 8vw, 4.2rem); line-height: 1; letter-spacing: -0.02em; color: var(--fd-ink); font-variant-numeric: tabular-nums; }
+.fd-total span { color: var(--fd-muted); margin-top: 6px; }
+.fd-podium { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fd-podium li { position: relative; background: var(--fd-card); border: 1px solid var(--fd-line); border-top: 5px solid var(--c); border-radius: 12px; padding: 16px 18px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.fd-podium .rank { font-family: var(--font-head); font-weight: 800; font-size: 0.85rem; color: var(--fd-muted); letter-spacing: 0.1em; }
+.fd-podium .rank::before { content: '#'; }
+.fd-podium .team { font-weight: 700; font-size: 1.05rem; line-height: 1.25; overflow-wrap: anywhere; }
+.fd-podium b { font-family: var(--font-head); font-size: 2rem; line-height: 1.1; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.fd-podium em { font-style: normal; font-size: 0.82rem; color: var(--fd-muted); }
+.fd-podium li:first-child { background: linear-gradient(160deg, color-mix(in srgb, var(--c) 22%, var(--fd-card)), var(--fd-card)); }
+.fd-rank { list-style: none; margin: 0; padding: 0; border: 1px solid var(--fd-line); border-radius: 12px; overflow: hidden; background: var(--fd-card); }
+.fd-rank li { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px; padding: 11px 16px 11px 12px; border-bottom: 1px solid var(--fd-line); border-left: 4px solid var(--c); }
+.fd-rank li:last-child { border-bottom: 0; }
+.fd-rank li:hover { background: color-mix(in srgb, var(--c) 10%, var(--fd-card)); }
+.fd-rank .rank { color: var(--fd-muted); font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }
+.fd-rank .team { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.fd-rank b { font-variant-numeric: tabular-nums; }
+@media (max-width: 700px) { .fd-podium { grid-template-columns: 1fr; gap: 8px; } .fd-podium li { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; padding: 12px 14px; } .fd-podium b { font-size: 1.3rem; margin: 0; } .fd-podium em { display: none; } }

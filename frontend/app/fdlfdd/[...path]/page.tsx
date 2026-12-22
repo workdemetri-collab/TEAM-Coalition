@@ -20,7 +20,7 @@ import {
 } from '@/lib/fdlfdd'
 import Blocks from '../components/Blocks'
 import Side from '../components/Side'
-import {Bars, SeasonTotal, Table} from '../components/Standings'
+import StandingsBoard from '../components/StandingsBoard'
 
 const fmt = (n?: number | null) => (n == null ? '' : n.toLocaleString('en-US'))
 type Resolved =
@@ -151,7 +151,6 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
     const s = r.data
     const seasons = (s.seasons || []) as FdSeason[]
     const current = seasons.find((x) => x.current) || null
-    const previous = seasons.filter((x) => x !== current)
     const lt = leagueTitle(r.league)
     return (
       <div className="fd">
@@ -163,8 +162,7 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
             <h1>{lt} Standings</h1>
             {current && (
               <p className="fd-lead">
-                {s.heading ? s.heading.split('\n')[0] : `${current.year} season`} · <strong>Total reported: </strong>
-                <SeasonTotal season={current} />
+                {s.heading ? s.heading.split('\n')[0] : `${current.year} season`}
               </p>
             )}
             <LeagueNav slug={r.league} title={lt} here="standings" />
@@ -173,25 +171,7 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
         <div className="wrap fd-section fd-with-side">
           <Side current={r.league} />
           <div className="fd-main">
-          {current && <Bars season={current} />}
-          {previous.length > 0 && (
-            <>
-              <h2>Previous standings</h2>
-              <div className="fd-acc-list">
-                {previous.map((p) => (
-                  <details key={p._key} className="fd-acc">
-                    <summary>
-                      {p.year}
-                      {(p.total ?? null) !== null && <em> · {fmt(p.total)} total</em>}
-                    </summary>
-                    <div className="fd-acc-body">
-                      <Table season={p} />
-                    </div>
-                  </details>
-                ))}
-              </div>
-            </>
-          )}
+          <StandingsBoard seasons={seasons} league={r.league} />
           </div>
         </div>
       </div>
