@@ -3,10 +3,20 @@
 import {useState} from 'react'
 import type {FdSeason} from '@/lib/fdlfdd'
 
+const Logo = ({src}: {src?: string}) =>
+  src ? (
+    <span className="fd-logo">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" loading="lazy" />
+    </span>
+  ) : (
+    <span className="fd-logo empty" />
+  )
+
 const fmt = (n?: number | null) => (n == null ? '—' : n.toLocaleString('en-US'))
 
 /** Standings as a leaderboard: season buttons, a big total, the top three up front, then a ranked list. */
-export default function StandingsBoard({seasons, league}: {seasons: FdSeason[]; league: string}) {
+export default function StandingsBoard({seasons, league, logos = {}}: {seasons: FdSeason[]; league: string; logos?: Record<string, string>}) {
   const ordered = [...seasons].sort((a, b) => Number(b.current) - Number(a.current) || String(b.year).localeCompare(String(a.year)))
   const [i, setI] = useState(0)
   const season = ordered[i]
@@ -47,6 +57,7 @@ export default function StandingsBoard({seasons, league}: {seasons: FdSeason[]; 
             {top.map((r, n) => (
               <li key={r._key || r.team} style={{'--c': r.color || 'var(--fd-accent)'} as React.CSSProperties}>
                 <span className="rank">{n + 1}</span>
+                <Logo src={logos[r.team]} />
                 <span className="team">{r.team}</span>
                 <b>{fmt(r.value)}</b>
                 {sum > 0 && <em>{Math.round(((r.value || 0) / sum) * 100)}% of all pledges</em>}
@@ -58,6 +69,7 @@ export default function StandingsBoard({seasons, league}: {seasons: FdSeason[]; 
               {rest.map((r, n) => (
                 <li key={r._key || r.team} style={{'--c': r.color || 'var(--fd-accent)'} as React.CSSProperties}>
                   <span className="rank">{n + 4}</span>
+                  <Logo src={logos[r.team]} />
                   <span className="team">{r.team}</span>
                   <b>{fmt(r.value)}</b>
                 </li>

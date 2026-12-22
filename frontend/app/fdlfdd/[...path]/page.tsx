@@ -152,6 +152,27 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
     const seasons = (s.seasons || []) as FdSeason[]
     const current = seasons.find((x) => x.current) || null
     const lt = leagueTitle(r.league)
+    const {data: lg} = await sanityFetch({
+      query: `{"tiles": *[_type == "fdLeague" && slug == $slug][0].divisions[].tiles[]{title, logo{asset->{url}}}, "venues": *[_type == "fdVenue" && league == $slug]{title, logo{asset->{url}}}}`,
+      params: {slug: r.league},
+      stega: false,
+    })
+    const norm = (x: string) => x.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '')
+    const ALIAS: Record<string, string> = {clevelandindians: 'clevelandguardians', lafc: 'losangelesfc', arizonacoyotes: 'utahmammoth'}
+    const logos: Record<string, string> = {}
+    for (const t of [...((lg as any)?.tiles || []), ...((lg as any)?.venues || [])]) {
+      const u = imgUrl(t?.logo, 120)
+      if (u && t.title) logos[norm(t.title)] = u
+    }
+    const keys = Object.keys(logos)
+    const logoFor = (team: string) => {
+      const k = norm(team)
+      if (logos[ALIAS[k] || k]) return logos[ALIAS[k] || k]
+      const m = keys.find((x) => x.length > 6 && k.length > 6 && (x.startsWith(k) || k.startsWith(x)))
+      return m ? logos[m] : undefined
+    }
+    const teamLogos: Record<string, string> = {}
+    for (const se of seasons) for (const row of se.rows || []) { const u = row.team ? logoFor(row.team) : undefined; if (u) teamLogos[row.team] = u }
     return (
       <div className="fd">
         <section className="fd-hero small">
@@ -171,7 +192,7 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
         <div className="wrap fd-section fd-with-side">
           <Side current={r.league} />
           <div className="fd-main">
-          <StandingsBoard seasons={seasons} league={r.league} />
+          <StandingsBoard seasons={seasons} league={r.league} logos={teamLogos} />
           </div>
         </div>
       </div>
