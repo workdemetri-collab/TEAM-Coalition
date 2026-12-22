@@ -5,7 +5,6 @@ import {SITE_URL} from '@/lib/site'
 type League = {slug: string; title: string; about?: boolean; standings?: boolean; past?: boolean; fans?: boolean}
 const L: League[] = [
   {slug: 'nfl', title: 'NFL', about: true, standings: true, past: true, fans: true},
-  {slug: 'mlb', title: 'MLB', about: true, standings: true, past: true},
   {slug: 'nba', title: 'NBA', about: true, standings: true, fans: true},
   {slug: 'nhl', title: 'NHL', about: true, standings: true},
   {slug: 'mls', title: 'MLS', about: true, standings: true, past: true},
@@ -13,6 +12,7 @@ const L: League[] = [
   {slug: 'live-nation', title: 'Live Nation', about: true, standings: true},
   {slug: 'ncaa', title: 'NCAA'},
   {slug: 'sma', title: 'SMA'},
+  {slug: 'mlb', title: 'Baseball', about: true, standings: true, past: true},
 ]
 
 const links = (l: League): NavLink[] => [
@@ -26,7 +26,7 @@ const group = (slugs: string[]) =>
   slugs.map((s) => L.find((l) => l.slug === s)!).map((l) => ({title: l.title, links: links(l)}))
 
 export const FD_NAV = [
-  {title: 'Leagues & Venues', href: '/fdlfdd', groups: group(['nfl', 'mlb', 'nba', 'nhl', 'mls', 'nascar', 'live-nation', 'ncaa', 'sma'])},
+  {title: 'Leagues & Venues', href: '/fdlfdd', groups: group(['nfl', 'nba', 'nhl', 'mls', 'nascar', 'live-nation', 'ncaa', 'sma', 'mlb'])},
   {
     title: 'Standings',
     href: '/fdlfdd/nfl/standings',

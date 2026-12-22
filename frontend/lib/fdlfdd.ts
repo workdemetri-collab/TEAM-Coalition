@@ -3,7 +3,6 @@ export const OLD_SITE = 'https://fansdontletfansdrivedrunk.org'
 
 export const FD_LEAGUES: {slug: string; title: string}[] = [
   {slug: 'nfl', title: 'NFL'},
-  {slug: 'mlb', title: 'MLB'},
   {slug: 'nba', title: 'NBA'},
   {slug: 'nhl', title: 'NHL'},
   {slug: 'mls', title: 'MLS'},
@@ -11,6 +10,7 @@ export const FD_LEAGUES: {slug: string; title: string}[] = [
   {slug: 'live-nation', title: 'Live Nation'},
   {slug: 'ncaa', title: 'NCAA'},
   {slug: 'sma', title: 'SMA'},
+  {slug: 'mlb', title: 'Baseball'},
 ]
 
 export type FdImage = {asset?: {url?: string} | null} | null | undefined

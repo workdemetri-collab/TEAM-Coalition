@@ -43,12 +43,14 @@ async function resolve(segs: string[]): Promise<Resolved | null> {
   return null
 }
 
+const leagueTitle = (slug?: string) => FD_LEAGUES.find((l) => l.slug === slug)?.title || (slug || '').toUpperCase()
+
 export async function generateMetadata(props: PageProps<'/fdlfdd/[...path]'>): Promise<Metadata> {
   const {path} = await props.params
   const r = await resolve(path)
   if (!r) return {}
   const title =
-    r.kind === 'standings' ? `${r.league.toUpperCase()} Standings` : r.kind === 'league' ? r.data.title : r.data.title
+    r.kind === 'standings' ? `${leagueTitle(r.league)} Standings` : r.kind === 'league' ? r.data.title : r.data.title
   return {title: `${title} | Fans Don't Let Fans Drive Drunk`, alternates: {canonical: `/fdlfdd/${path.join('/')}`}}
 }
 
@@ -105,7 +107,6 @@ function Tile({t}: {t: FdTile}) {
   )
 }
 
-const leagueTitle = (slug?: string) => FD_LEAGUES.find((l) => l.slug === slug)?.title || (slug || '').toUpperCase()
 
 export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) {
   const {path} = await props.params
@@ -133,7 +134,7 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
             <section key={d._key} className="fd-div">
               {d.title && <h2>{d.title}</h2>}
               <ul className="fd-tiles">
-                {(d.tiles || []).map((t) => (
+                {[...(d.tiles || [])].sort((a, b) => a.title.localeCompare(b.title, 'en', {sensitivity: 'base'})).map((t) => (
                   <li key={t._key}>
                     <Tile t={t} />
                   </li>
@@ -192,7 +193,7 @@ export default async function FdPathPage(props: PageProps<'/fdlfdd/[...path]'>) 
         <div className="wrap fd-section fd-with-side">
           <Side current={r.league} />
           <div className="fd-main">
-          <StandingsBoard seasons={seasons} league={r.league} logos={teamLogos} />
+          <StandingsBoard seasons={seasons} league={lt} logos={teamLogos} />
           </div>
         </div>
       </div>

@@ -45,7 +45,7 @@ export default function StandingsBoard({seasons, league, logos = {}}: {seasons: 
         <b>{fmt(total)}</b>
         <span>
           responsible fan {total === 1 ? 'pledge' : 'pledges'} reported in {season.year}
-          {league ? ` · ${league.toUpperCase()}` : ''}
+          {league ? ` · ${league}` : ''}
         </span>
       </div>
 
