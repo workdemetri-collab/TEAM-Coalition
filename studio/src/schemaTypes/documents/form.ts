@@ -46,6 +46,22 @@ export const form = defineType({
       hidden: ({parent}) => parent?.layout !== 'guided',
     }),
     defineField({
+      name: 'brandColor',
+      title: 'Main color (optional)',
+      description: 'Buttons, selected answers and the progress bar. Use a team color, e.g. #A71930 for the Falcons red. Leave empty for the TEAM Coalition blue.',
+      type: 'string',
+      validation: (Rule) => Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {name: 'hex color'}).error('Use a color like #A71930'),
+      group: 'fields',
+    }),
+    defineField({
+      name: 'accentColor',
+      title: 'Second color (optional)',
+      description: 'Button hover and highlights. For example black (#000000) for the Falcons.',
+      type: 'string',
+      validation: (Rule) => Rule.regex(/^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/, {name: 'hex color'}).error('Use a color like #000000'),
+      group: 'fields',
+    }),
+    defineField({
       name: 'footerLinks',
       title: 'Links under the form',
       description: 'For example the sweepstakes rules.',

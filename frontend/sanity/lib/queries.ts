@@ -53,7 +53,7 @@ export const getPageQuery = defineQuery(`
             ${linkReference}
           },
           _type == "formEmbed" => {
-            "form": form->{_id, title, intro, submitLabel, layout, nextLabel, banner{asset->{url}}, footerLinks, fields}
+            "form": form->{_id, title, intro, submitLabel, layout, nextLabel, brandColor, accentColor, banner{asset->{url}}, footerLinks, fields}
           }
         }
       },

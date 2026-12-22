@@ -24,6 +24,8 @@ export type PublicForm = {
   submitLabel?: string
   layout?: 'standard' | 'guided'
   nextLabel?: string
+  brandColor?: string
+  accentColor?: string
   banner?: {asset?: {url?: string} | null} | null
   footerLinks?: {_key: string; label: string; href: string}[]
   fields: FormField[]

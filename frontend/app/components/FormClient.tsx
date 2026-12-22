@@ -208,12 +208,20 @@ export default function FormClient({form, defaultEventId}: {form: PublicForm; de
   }
 
   const bannerUrl = guided && form.banner?.asset?.url ? `${form.banner.asset.url}?w=1200&auto=format&fit=max` : null
+  const hex = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i
+  const themeStyle = (hex.test(form.brandColor || '') || hex.test(form.accentColor || ''))
+    ? ({
+        ...(hex.test(form.brandColor || '') ? {'--brand': form.brandColor, '--brand2': hex.test(form.accentColor || '') ? form.accentColor : form.brandColor} : {}),
+        ...(hex.test(form.accentColor || '') ? {'--accent': form.accentColor} : {}),
+      } as React.CSSProperties)
+    : undefined
   const ctx: Ctx = {formId: form._id, errors: state.errors, defaultEventId}
 
   return (
     <form
       ref={formRef}
       className={`tc-form${guided ? ' guided' : ''}`}
+      style={themeStyle}
       noValidate
       onSubmit={(e) => {
         e.preventDefault()
