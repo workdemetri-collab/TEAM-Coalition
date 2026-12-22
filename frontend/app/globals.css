@@ -631,3 +631,5 @@ footer.site { background: var(--surface); border-top: 1px solid var(--line); pad
 .fd-podium .fd-logo img { width: 50px; height: 50px; }
 .fd-rank li { grid-template-columns: 44px 52px 1fr auto; }
 @media (max-width: 700px) { .fd-podium .fd-logo { position: static; width: 44px; height: 44px; } .fd-podium .fd-logo img { width: 34px; height: 34px; } .fd-podium li { grid-template-columns: 30px 44px 1fr auto; gap: 8px; } .fd-rank li { grid-template-columns: 30px 44px 1fr auto; } .fd-rank .fd-logo { width: 44px; height: 44px; } .fd-rank .fd-logo img { width: 34px; height: 34px; } }
+.fd-podium .team { padding-right: 76px; }
+@media (max-width: 700px) { .fd-podium .team { padding-right: 0; } }
